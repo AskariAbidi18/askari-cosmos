@@ -1,0 +1,189 @@
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="grid-wrap" aria-hidden="true"><div class="grid-layer" id="grid-layer"></div></div>
+<div class="interaction-bar" role="region" aria-label="Portfolio interaction controls">
+<span class="bar-label">NAVIGATE</span>
+<button class="icon-action" type="button" id="open-command" data-open-command aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" aria-label="Open command center" title="Command Center (Ctrl+K or ⌘K)"><span data-cc-key>⌘K</span></button>
+<button class="icon-action" type="button" id="back-top" aria-label="Back to top" title="Back to top">↑</button>
+</div>
+<nav class="dock" id="dock" aria-label="Sections">
+<a href="#top">Entry</a><a href="#projects">Missions</a><a href="#skills">Skills</a><a href="#constellation">Graph</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="cc-overlay" id="command-overlay" aria-hidden="true">
+<div class="cc-panel" id="cc-panel" role="dialog" aria-modal="true" aria-labelledby="cc-title" tabindex="-1">
+<i class="cc-corner tl" aria-hidden="true"></i><i class="cc-corner tr" aria-hidden="true"></i><i class="cc-corner bl" aria-hidden="true"></i><i class="cc-corner br" aria-hidden="true"></i>
+<div class="cc-inner">
+<div class="cc-strip"><h2 class="cc-title" id="cc-title"><i class="cc-mark" aria-hidden="true"></i>Command Center</h2><span class="cc-loc" id="cc-loc" aria-hidden="true"></span><span class="cc-prog" id="cc-prog" aria-hidden="true"><span class="cc-bar"><i></i></span><b></b></span><button class="cc-close" id="cc-close" type="button" aria-label="Close command center"><span class="cc-esc-k" aria-hidden="true">ESC</span><span class="cc-esc-x" aria-hidden="true">✕</span></button></div>
+<div class="cc-input"><svg class="cc-input-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.2"/><ellipse cx="12" cy="12" rx="9.5" ry="4.2" transform="rotate(-28 12 12)"/></svg><input id="command-input" type="text" role="combobox" aria-expanded="true" aria-controls="cc-rows" aria-autocomplete="list" aria-haspopup="listbox" aria-label="Search the portfolio" placeholder="Search missions, skills, experience, actions…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button class="cc-clear" id="cc-clear" type="button" aria-label="Clear search" hidden>✕</button><span class="cc-count" id="cc-count" aria-hidden="true"></span></div>
+<div class="cc-chips" id="cc-chips" role="radiogroup" aria-label="Filter by type"></div>
+<div class="cc-body"><div class="cc-list" id="cc-list" tabindex="0"><i class="cc-beam" id="cc-beam" aria-hidden="true"></i><div class="cc-rows" id="cc-rows" role="listbox" aria-label="Commands"></div></div><aside class="cc-preview" id="cc-preview" aria-hidden="true"></aside></div>
+<div class="cc-foot"><span class="cc-keys" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd>Move</span><span><kbd>↵</kbd>Run</span><span><kbd>⇥</kbd>Filter</span><span><kbd>Esc</kbd>Close</span></span><span class="cc-touch-hint" aria-hidden="true">Tap an entry to go there</span><span class="cc-engage" id="cc-engage" aria-hidden="true"></span></div>
+</div>
+<p class="sr-only" id="cc-live" role="status" aria-live="polite"></p>
+</div></div>
+<canvas id="cosmic-webgl" aria-hidden="true"></canvas>
+<header><div class="wrap nav"><a class="brand" href="#top" aria-label="Askari Abidi, back to the entry"><span class="brand-mark">AA</span><span>Askari Abidi</span></a><nav class="navlinks" id="navlinks" aria-label="Main navigation"><a href="#projects">Missions</a><a href="#skills">Capabilities</a><a href="#constellation">Constellation</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+<div class="nav-right"><span class="availability"><i class="dot"></i> OPEN TO OPPORTUNITIES</span>
+<button class="cc-trigger" type="button" id="open-command-mobile" data-open-command aria-haspopup="dialog" aria-label="Open command center" title="Search and jump anywhere"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.2"/><ellipse cx="12" cy="12" rx="9.5" ry="4.2" transform="rotate(-28 12 12)"/></svg></button>
+<div class="explore-wrap"><button class="explore-chip" id="explore-chip" type="button" aria-expanded="false" aria-controls="explore-log"><span class="lbl">Explored</span><span class="bar" aria-hidden="true"><i id="explore-bar"></i></span><b id="explore-pct">0%</b><span class="disc-tally" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 0 7.4 4.6 12 6 7.4 7.4 6 12 4.6 7.4 0 6 4.6 4.6Z"/></svg><span id="disc-count">0</span></span></button>
+<div class="explore-log" id="explore-log" role="group" aria-labelledby="explore-log-title" hidden>
+<h2 id="explore-log-title">Exploration log</h2><p>What you have opened and found so far. It is saved only in this browser.</p>
+<div class="log-tabs" role="tablist" aria-label="Exploration log views"><button type="button" role="tab" id="log-tab-progress" data-log-tab="progress" aria-controls="log-progress" aria-selected="true">Progress</button><button type="button" role="tab" id="log-tab-disc" data-log-tab="disc" aria-controls="log-disc" aria-selected="false" tabindex="-1">Discoveries <span id="disc-tab-count"></span></button></div>
+<div class="log-scroll" id="log-progress" role="tabpanel" aria-labelledby="log-tab-progress" tabindex="0"><div id="explore-rows"></div></div>
+<div class="log-scroll" id="log-disc" role="tabpanel" aria-labelledby="log-tab-disc" tabindex="0" hidden><div id="disc-list"></div></div>
+<div class="log-foot"><span id="explore-storage"></span><button class="link-btn" id="explore-reset" type="button">Reset progress</button></div></div></div>
+<a class="contact-link" href="#contact">LET'S TALK ↗</a></div></div>
+<div class="trajectory" id="trajectory" aria-hidden="true"><div class="fill" id="scroll-progress"></div></div></header>
+<main id="main">
+<section class="hero wrap" id="top" aria-label="Introduction">
+ <div class="hero-copy" id="hero-copy"><div class="eyebrow">SOFTWARE ENGINEERING / APPLIED ML</div><h1>Askari<span>Abidi.</span></h1><p class="hero-sub">I build backend systems, intelligent software and the infrastructure between them.</p><p class="hero-desc">Computer Science (AI/ML) undergraduate at CHRIST University, Bengaluru. Interested in reliable systems, practical machine learning and algorithms that solve real problems.</p>
+ <div class="hero-actions"><a class="btn primary" href="#projects">START EXPLORING <span class="arrow">↘</span></a><a class="btn secondary" href="https://github.com/AskariAbidi18" target="_blank" rel="noopener">GITHUB ↗</a><a class="btn secondary" href="/Askari-Abidi-Resume.pdf" download>RESUME ↓</a><a class="btn secondary" href="https://linkedin.com/in/askariabidi18" target="_blank" rel="noopener">LINKEDIN ↗</a></div>
+ <p class="hero-hint">Four missions, each with a lab you can run. Start with <button class="inline-btn" type="button" data-start-domain="systems">backend systems</button> or <button class="inline-btn" type="button" data-start-domain="ml">applied ML</button>, or explore in any order. <span class="hint-cmd">Or <button class="inline-btn" type="button" data-open-command>open the command center</button><span class="hint-keys"> (<kbd class="kbd" data-cc-key>⌘K</kbd>)</span> to jump anywhere.</span></p>
+ <div class="hero-stats"><a class="stat" href="#exp-edu"><strong>8.78</strong><span>CGPA / 10</span><small>Education</small></a><a class="stat" href="#mission-ergo"><strong>94%</strong><span>Model accuracy</span><small>ErgoCare AI</small></a><a class="stat" href="#mission-ml"><strong>70+</strong><span>PyPI downloads</span><small>BareMetalML</small></a><a class="stat" href="#exp-leadership"><strong>650+</strong><span>Students reached</span><small>Media Head</small></a></div></div>
+</section>
+
+<section id="projects" aria-labelledby="projects-title"><div class="wrap">
+<div class="section-head"><div><div class="section-index">Selected work</div><h2 id="projects-title" tabindex="-1">Built, tested<br>&amp; iterated.</h2></div><div><p>A selection of systems and applied ML projects. I care about the architecture underneath the interface: how data moves, how components fail and how the whole thing behaves under pressure.</p><p>Choose a domain, open a mission, then run its lab or trace how the system works.</p></div></div>
+<div class="domain-select" role="group" aria-label="Choose an engineering domain">
+<button class="domain" type="button" data-domain="all" aria-pressed="true"><strong>All missions <em>4</em></strong><p>Every project, in any order.</p></button>
+<button class="domain" type="button" data-domain="systems" aria-pressed="false"><strong>Backend systems <em>2</em></strong><p>Graph search, REST APIs, queues, workers and persistence.</p></button>
+<button class="domain" type="button" data-domain="ml" aria-pressed="false"><strong>Applied ML <em>2</em></strong><p>Pipelines from scratch, feature engineering and explainable prediction.</p></button>
+</div>
+<p class="board-status" id="board-status" aria-live="polite"></p>
+<div class="mission-board" id="mission-board">
+
+<article class="mission" data-mission="campus" data-category="systems" data-status="new"><div class="mission-visual"><span class="visual-label">GRAPH ROUTING / CAMPUS MODEL</span><span class="visual-code">A* / H(N)</span>{{SVG_CAMPUS}}</div><div class="mission-body"><div class="mission-top"><h3><button class="mission-open" type="button" aria-pressed="false" aria-describedby="cta-campus">Campus Navigation Platform</button></h3><span class="project-date">MAY – OCT 2026</span></div><p>A full-stack navigation platform for a university campus. A hand-modelled graph of walkable paths is routed with custom A* and Haversine distance, behind modular REST APIs for navigation, QR-based location detection and events.</p><div class="tags"><span class="tag">React</span><span class="tag">FastAPI</span><span class="tag">Mapbox</span><span class="tag">DuckDB</span><span class="tag">NetworkX</span></div><div class="mission-outcome">CUSTOM A* OVER A MODELLED CAMPUS GRAPH</div><div class="mission-cta" id="cta-campus"><span class="cta-text">Run the route lab</span><span class="mission-status">New</span></div></div></article>
+
+<article class="mission" data-mission="async" data-category="systems" data-status="new"><div class="mission-visual"><span class="visual-label">DISTRIBUTED TASK PROCESSING</span><span class="visual-code">ASYNC / WORKERS</span>{{SVG_ASYNC}}</div><div class="mission-body"><div class="mission-top"><h3><button class="mission-open" type="button" aria-pressed="false" aria-describedby="cta-async">AsyncForge</button></h3><span class="project-date">JUL 2026 – PRESENT</span></div><p>A distributed task processing framework with worker pools, Redis-backed queues, configurable retries and PostgreSQL persistence, plus a pluggable middleware layer for existing applications.</p><div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Redis</span><span class="tag">PostgreSQL</span></div><div class="mission-outcome">CONCURRENT WORKERS / RETRY-AWARE EXECUTION</div><div class="mission-cta" id="cta-async"><span class="cta-text">Run the worker simulation</span><span class="mission-status">New</span></div></div></article>
+
+<article class="mission" data-mission="ml" data-category="ml" data-status="new"><div class="mission-visual"><span class="visual-label">FROM NUMPY TO MODEL</span><span class="visual-code">BAREMETAL / ML</span>{{SVG_ML}}</div><div class="mission-body"><div class="mission-top"><h3><button class="mission-open" type="button" aria-pressed="false" aria-describedby="cta-ml">BareMetalML</button></h3><span class="project-date">JUN 2025 – JUL 2026</span></div><p>A scikit-learn-inspired machine learning framework written from scratch with only NumPy. Reusable BaseModel and BaseTransformer abstractions, plus scaling, encoding, polynomial features and train–test splitting.</p><div class="tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">PyPI</span></div><div class="mission-outcome">70+ ORGANIC DOWNLOADS ON PYPI</div><div class="mission-cta" id="cta-ml"><span class="cta-text">Build a model pipeline</span><span class="mission-status">New</span></div></div></article>
+
+<article class="mission" data-mission="ergo" data-category="ml" data-status="new"><div class="mission-visual"><span class="visual-label">POSTURE RISK / SIGNAL ANALYSIS</span><span class="visual-code">ERGONOMICS / AI</span>{{SVG_ERGO}}</div><div class="mission-body"><div class="mission-top"><h3><button class="mission-open" type="button" aria-pressed="false" aria-describedby="cta-ergo">ErgoCare AI</button></h3><span class="project-date">JUN 2025 – JUL 2026</span></div><p>Predicts musculoskeletal risk from questionnaire data using engineered features like the Posture Risk Index and Cognitive Load Score, with transparent recommendations from ML, rules and RAG.</p><div class="tags"><span class="tag">Python</span><span class="tag">XGBoost</span><span class="tag">RAG</span></div><div class="mission-outcome">94% ACCURACY ACROSS 60+ PARTICIPANTS</div><div class="mission-cta" id="cta-ergo"><span class="cta-text">Test the risk model</span><span class="mission-status">New</span></div></div></article>
+</div>
+
+<div class="console" id="mission-console" aria-label="Mission console">
+<div class="console-empty" id="console-empty">Select a mission above. Each one opens a lab you can run and an architecture you can trace step by step.</div>
+
+<div class="mission-panel" role="region" id="mission-campus" data-mission="campus" aria-labelledby="mp-campus-title" hidden>
+ <div class="mp-head"><div><div class="mp-kicker">Backend systems / graph routing</div><h3 id="mp-campus-title" tabindex="-1">Campus Navigation Platform</h3></div><div class="mp-tools"></div></div>
+ <p class="mp-summary">React and Mapbox on the client, FastAPI for navigation, QR-location and event APIs, and a hand-modelled graph routed with A* using Haversine distance.</p>
+ <div class="tablist" role="tablist" aria-label="Campus Navigation Platform views"><button class="tab" role="tab" id="tab-campus-lab" aria-selected="true" aria-controls="tp-campus-lab" data-tab="lab">Experiment</button><button class="tab" role="tab" id="tab-campus-arch" aria-selected="false" tabindex="-1" aria-controls="tp-campus-arch" data-tab="arch">Architecture</button></div>
+ <div class="tabpanel" role="tabpanel" id="tp-campus-lab" aria-labelledby="tab-campus-lab" tabindex="0">
+  <div class="lab-topline"><span>ROUTE SIMULATOR</span><span class="lab-live">SIMULATED GRAPH</span></div>
+  <p class="lab-prompt">A lecture starts soon. Set a start and destination, close a path or two, then watch A* search the graph and compare it with Dijkstra.</p>
+  <div class="lab-split"><div><div class="lab-stage"><svg id="campus-svg" viewBox="0 0 540 330" role="group" aria-label="Simulated campus graph. Select a location to set the start, then another for the destination. Select a path to close it."></svg></div>
+  <details class="closure-list"><summary>Close paths with the keyboard</summary><div class="closure-grid" id="campus-closures"></div></details></div>
+  <div><div class="lab-controls"><label class="lab-field">Start<select id="campus-start"></select></label><label class="lab-field">Destination<select id="campus-dest"></select></label></div>
+  <div class="lab-controls" role="group" aria-label="Search algorithm" style="margin-top:12px"><button class="lab-choice" type="button" data-algo="astar" aria-pressed="true">A*</button><button class="lab-choice" type="button" data-algo="dijkstra" aria-pressed="false">Dijkstra</button></div>
+  <div class="lab-controls" style="margin-top:12px"><button class="lab-action" id="campus-run" type="button">Find route</button><button class="lab-choice" id="campus-reset" type="button">Reopen all paths</button></div>
+  <div class="lab-output" id="campus-output" aria-live="polite">Choose locations on the map (or in the menus), then find a route.</div></div></div>
+  <div class="lab-hint">SIMULATED GRAPH. Locations, distances and closures are invented for this demo, not live campus data. The search code is a small JavaScript re-implementation of A* with a Haversine heuristic.</div>
+ </div>
+ <div class="tabpanel" role="tabpanel" id="tp-campus-arch" aria-labelledby="tab-campus-arch" tabindex="0" hidden></div>
+</div>
+
+<div class="mission-panel" role="region" id="mission-async" data-mission="async" aria-labelledby="mp-async-title" hidden>
+ <div class="mp-head"><div><div class="mp-kicker">Backend systems / distributed processing</div><h3 id="mp-async-title" tabindex="-1">AsyncForge</h3></div><div class="mp-tools"></div></div>
+ <p class="mp-summary">Producers push tasks to Redis-backed queues; worker pools execute them with configurable retries; PostgreSQL keeps task state.</p>
+ <div class="tablist" role="tablist" aria-label="AsyncForge views"><button class="tab" role="tab" id="tab-async-lab" aria-selected="true" aria-controls="tp-async-lab" data-tab="lab">Experiment</button><button class="tab" role="tab" id="tab-async-arch" aria-selected="false" tabindex="-1" aria-controls="tp-async-arch" data-tab="arch">Architecture</button></div>
+ <div class="tabpanel" role="tabpanel" id="tp-async-lab" aria-labelledby="tab-async-lab" tabindex="0">
+  <div class="lab-topline"><span>WORKER POOL SIMULATOR</span><span class="lab-live">DETERMINISTIC RUN</span></div>
+  <p class="lab-prompt">Sixteen jobs hit the queue. Change the pool, the failure rate and the retry limit, then dispatch. The jobs and their failures stay the same, so only your configuration changes the result.</p>
+  <div class="lab-controls" style="gap:18px 24px"><div><div class="mono" style="margin-bottom:6px">Workers</div><div class="lab-controls" role="group" aria-label="Worker count"><button class="lab-choice" type="button" data-workers="1" aria-pressed="false">1</button><button class="lab-choice" type="button" data-workers="2" aria-pressed="true">2</button><button class="lab-choice" type="button" data-workers="4" aria-pressed="false">4</button><button class="lab-choice" type="button" data-workers="8" aria-pressed="false">8</button></div></div>
+  <div><div class="mono" style="margin-bottom:6px">Max retries</div><div class="lab-controls" role="group" aria-label="Maximum retries"><button class="lab-choice" type="button" data-retries="0" aria-pressed="false">0</button><button class="lab-choice" type="button" data-retries="1" aria-pressed="false">1</button><button class="lab-choice" type="button" data-retries="2" aria-pressed="true">2</button><button class="lab-choice" type="button" data-retries="3" aria-pressed="false">3</button></div></div>
+  <label class="lab-range-row" style="grid-template-columns:auto 170px 44px;margin:0">Failure rate <input class="lab-range" id="async-fail" type="range" min="0" max="50" step="5" value="20"><output id="async-fail-out">20%</output></label></div>
+  <div class="lab-controls" style="margin-top:14px"><button class="lab-action" id="async-run" type="button">Dispatch 16 jobs</button><button class="lab-choice" id="async-reset" type="button">Clear</button></div>
+  <div class="lanes" id="async-lanes" aria-hidden="true"></div>
+  <div class="lane-axis" id="async-axis" aria-hidden="true"></div>
+  <div class="lab-legend" aria-hidden="true"><span><i style="background:var(--green2)"></i>Completed</span><span><i style="background:repeating-linear-gradient(135deg,var(--amber) 0 3px,#8a6c40 3px 6px)"></i>Failed, re-queued</span><span><i style="background:#2a1713;border-color:var(--danger)"></i>Failed, retries used up</span></div>
+  <div class="lab-output" id="async-output" aria-live="polite">Pick a configuration and dispatch the queue to see the schedule, throughput and retries.</div>
+  <div class="lab-hint">ILLUSTRATIVE SIMULATION. Job durations and failures are generated from a fixed seed. This is not a benchmark of AsyncForge.</div>
+ </div>
+ <div class="tabpanel" role="tabpanel" id="tp-async-arch" aria-labelledby="tab-async-arch" tabindex="0" hidden></div>
+</div>
+
+<div class="mission-panel" role="region" id="mission-ml" data-mission="ml" aria-labelledby="mp-ml-title" hidden>
+ <div class="mp-head"><div><div class="mp-kicker">Applied ML / framework from scratch</div><h3 id="mp-ml-title" tabindex="-1">BareMetalML</h3></div><div class="mp-tools"></div></div>
+ <p class="mp-summary">A scikit-learn-inspired framework on NumPy alone: transformers, models and evaluation behind small reusable abstractions.</p>
+ <div class="tablist" role="tablist" aria-label="BareMetalML views"><button class="tab" role="tab" id="tab-ml-lab" aria-selected="true" aria-controls="tp-ml-lab" data-tab="lab">Experiment</button><button class="tab" role="tab" id="tab-ml-arch" aria-selected="false" tabindex="-1" aria-controls="tp-ml-arch" data-tab="arch">Architecture</button></div>
+ <div class="tabpanel" role="tabpanel" id="tp-ml-lab" aria-labelledby="tab-ml-lab" tabindex="0">
+  <div class="lab-topline"><span>PIPELINE WORKBENCH</span><span class="lab-live">TRAINS IN YOUR BROWSER</span></div>
+  <p class="lab-prompt">Build a pipeline for a small synthetic dataset and fit a linear model with gradient descent. Each change re-trains it, so you can see what scaling, encoding and polynomial features actually do.</p>
+  <div class="lab-controls" role="group" aria-label="Pipeline steps"><button class="lab-choice" type="button" data-ml="scale" aria-pressed="true">Scaling: on</button><button class="lab-choice" type="button" data-ml="encode" aria-pressed="false">One-hot encoding: off</button></div>
+  <div class="lab-controls" role="group" aria-label="Polynomial features" style="margin-top:8px"><button class="lab-choice" type="button" data-deg="1" aria-pressed="true">Linear</button><button class="lab-choice" type="button" data-deg="2" aria-pressed="false">Degree 2</button><button class="lab-choice" type="button" data-deg="3" aria-pressed="false">Degree 3</button><button class="lab-choice" id="ml-reset" type="button" style="margin-left:10px">Reset</button></div>
+  <div class="lab-node-map" aria-hidden="true"><div class="lab-node active" id="ml-data">DATA + SPLIT</div><div class="lab-node" id="ml-transform">TRANSFORM</div><div class="lab-node active" id="ml-fit">FIT</div><div class="lab-node active" id="ml-score">SCORE</div></div>
+  <div class="lab-split"><div class="lab-stage"><svg id="ml-svg" viewBox="0 0 520 250" role="img" aria-label="Scatter plot of the synthetic data with the fitted model curves"></svg></div>
+  <div><div class="lab-output" id="ml-output" aria-live="polite" style="margin-top:0;border-top:0;padding-top:0"></div></div></div>
+  <div class="lab-legend" aria-hidden="true"><span><i style="background:var(--green);border-radius:50%"></i>Group 0</span><span><i style="background:var(--amber);border-radius:50%"></i>Group 1</span><span><i style="background:#9fb7d9;border-radius:50%"></i>Group 2</span><span><i style="border-radius:50%"></i>Hollow = validation</span></div>
+  <div class="lab-hint">SYNTHETIC DATA, REAL TRAINING. The data is generated in this page and the model is a small JavaScript linear regression. It illustrates pipeline concepts; it is not BareMetalML code and not a measured BareMetalML result.</div>
+ </div>
+ <div class="tabpanel" role="tabpanel" id="tp-ml-arch" aria-labelledby="tab-ml-arch" tabindex="0" hidden></div>
+</div>
+
+<div class="mission-panel" role="region" id="mission-ergo" data-mission="ergo" aria-labelledby="mp-ergo-title" hidden>
+ <div class="mp-head"><div><div class="mp-kicker">Applied ML / explainable prediction</div><h3 id="mp-ergo-title" tabindex="-1">ErgoCare AI</h3></div><div class="mp-tools"></div></div>
+ <p class="mp-summary">Questionnaire answers become engineered features, an XGBoost model predicts risk, and rules plus RAG explain what to do about it.</p>
+ <div class="tablist" role="tablist" aria-label="ErgoCare AI views"><button class="tab" role="tab" id="tab-ergo-lab" aria-selected="true" aria-controls="tp-ergo-lab" data-tab="lab">Experiment</button><button class="tab" role="tab" id="tab-ergo-arch" aria-selected="false" tabindex="-1" aria-controls="tp-ergo-arch" data-tab="arch">Architecture</button></div>
+ <div class="tabpanel" role="tabpanel" id="tp-ergo-lab" aria-labelledby="tab-ergo-lab" tabindex="0">
+  <div class="lab-topline"><span>FEATURE EXPLORER</span><span class="lab-live">TRANSPARENT INDEX</span></div>
+  <p class="lab-prompt">Adjust the sample inputs and see which one drives the combined index, and what a rule layer would flag.</p>
+  <div class="lab-split"><div>
+  <label class="lab-range-row">Posture strain <input class="lab-range" id="ergo-posture" type="range" min="0" max="100" value="35"><output id="ergo-posture-value">35</output></label>
+  <label class="lab-range-row">Cognitive load <input class="lab-range" id="ergo-load" type="range" min="0" max="100" value="45"><output id="ergo-load-value">45</output></label>
+  <label class="lab-range-row">Repetitive activity <input class="lab-range" id="ergo-repeat" type="range" min="0" max="100" value="25"><output id="ergo-repeat-value">25</output></label>
+  <div class="lab-controls" style="margin-top:10px"><button class="lab-choice" id="ergo-reset" type="button">Reset inputs</button></div></div>
+  <div><div class="lab-meter" aria-hidden="true"><i id="ergo-meter"></i></div><div class="lab-output" id="ergo-output" aria-live="polite" style="margin-top:8px;border-top:0;padding-top:0"></div></div></div>
+  <div class="lab-hint">ILLUSTRATIVE WEIGHTED INDEX. The weights here are for demonstration and are not taken from the production XGBoost model. Not a clinical or ergonomic assessment.</div>
+ </div>
+ <div class="tabpanel" role="tabpanel" id="tp-ergo-arch" aria-labelledby="tab-ergo-arch" tabindex="0" hidden></div>
+</div>
+</div>
+</div></section>
+
+<section id="skills" aria-labelledby="skills-title"><div class="wrap"><div class="section-head"><div><div class="section-index">Technical profile</div><h2 id="skills-title" tabindex="-1">Tools are tools.<br>Foundations matter.</h2></div><div><p>My working toolkit spans backend engineering and applied ML, supported by core computer science fundamentals.</p><p>Select any technology to see where it shows up, or light up the stack behind a mission.</p></div></div>
+<div class="skills-layout"><div class="skills-intro"><div class="big-index" aria-hidden="true"><span id="tech-count">0</span><span>/{{TECH_TOTAL}}</span></div><p class="big-caption">technologies inspected</p>
+<div class="lens" role="group" aria-label="Show the stack behind a mission"><div class="lens-label">Show the stack behind</div><div class="lens-row">
+<button class="lab-choice" type="button" data-lens="campus" aria-pressed="false">Campus Navigation</button><button class="lab-choice" type="button" data-lens="async" aria-pressed="false">AsyncForge</button><button class="lab-choice" type="button" data-lens="ml" aria-pressed="false">BareMetalML</button><button class="lab-choice" type="button" data-lens="ergo" aria-pressed="false">ErgoCare AI</button></div></div></div>
+<div class="skill-list" id="skill-list">
+{{SKILL_GROUPS}}
+</div>
+<div class="skill-inspector" id="skill-inspector" aria-live="polite"><b>TECHNOLOGY INSPECTOR</b>Select a technology to see its role and where it is used.</div></div></div></section>
+
+<section id="constellation" aria-labelledby="constellation-title"><div class="wrap">
+<div class="section-head"><div><div class="section-index">Knowledge constellation</div><h2 id="constellation-title" tabindex="-1">Everything connects.<br>Follow the threads.</h2></div><div><p>The same skills, tools, projects and experience as above, drawn as the web of relationships between them instead of a list.</p><p>Select a star to read about it, then follow its connections to the next one.</p></div></div>
+<div class="cx" id="cx">
+<div class="cx-stage" id="cx-stage">
+<div class="cx-canvas">
+<div class="cx-toolbar">
+<div class="cx-search"><label class="sr-only" for="cx-q">Find a star</label><input id="cx-q" type="search" role="combobox" aria-autocomplete="list" placeholder="Find a star…" autocomplete="off" spellcheck="false" aria-controls="cx-results" aria-expanded="false"><div class="cx-results" id="cx-results" role="listbox" aria-label="Matching stars" hidden></div></div>
+<div class="cx-zoom" role="group" aria-label="View controls"><button type="button" id="cx-zin" aria-label="Zoom in" title="Zoom in">+</button><button type="button" id="cx-zout" aria-label="Zoom out" title="Zoom out">−</button><button type="button" id="cx-fit" aria-label="Reset view" title="Reset view">⌖</button></div>
+</div>
+<svg id="cx-svg" role="group" aria-label="Knowledge constellation graph. Use the arrow keys to move between stars, Enter to open one, Escape to clear the selection." preserveAspectRatio="xMidYMid meet"></svg>
+<div class="cx-hint" aria-hidden="true"><span class="cx-hint-fine">Drag to pan · Ctrl / ⌘ + scroll to zoom</span><span class="cx-hint-touch">Pinch to zoom · tap a star</span></div>
+<div class="cx-mini" id="cx-mini" hidden></div>
+</div>
+<div class="cx-legend" id="cx-legend" role="group" aria-label="Jump to an area of the technical profile"></div>
+</div>
+<aside class="cx-panel" id="cx-panel" aria-label="Star details" tabindex="-1"></aside>
+</div>
+<p class="sr-only" id="cx-status" role="status" aria-live="polite"></p>
+</div></section>
+
+<section id="experience" aria-labelledby="experience-title"><div class="wrap"><div class="section-head"><div><div class="section-index">Experience &amp; milestones</div><h2 id="experience-title" tabindex="-1">Where I’ve<br>put in the work.</h2></div><p>Research, industry experience, student leadership and technical recognition. Open an entry for the detail.</p></div><div class="experience-list">
+<div class="exp-row is-collapsible is-open" id="exp-research"><div class="exp-date">MAY – OCT 2026</div><div class="exp-main"><h3><button class="exp-toggle" type="button" aria-expanded="true" aria-controls="exp-research-body">Research Assistant Intern<span class="exp-mark" aria-hidden="true">+</span></button></h3><div class="exp-org">CHRIST UNIVERSITY / CENTRE FOR RESEARCH</div><div class="exp-body" id="exp-research-body"><div class="exp-clip"><ul><li>Designed a full-stack campus navigation platform with React, FastAPI, Mapbox and DuckDB.</li><li>Built a graph routing engine with NetworkX, A* pathfinding and Haversine distance.</li><li>Shipped REST APIs for navigation, QR-based location detection and event management.</li></ul><p class="exp-links"><a href="#mission-campus">Open the Campus Navigation mission</a></p></div></div></div><div class="exp-type">RESEARCH</div></div>
+<div class="exp-row is-collapsible" id="exp-industry"><div class="exp-date">APR – MAY 2025</div><div class="exp-main"><h3><button class="exp-toggle" type="button" aria-expanded="false" aria-controls="exp-industry-body">Frontend Developer Intern<span class="exp-mark" aria-hidden="true">+</span></button></h3><div class="exp-org">ILOGIC WEB CONSULTANCIES / NOIDA</div><div class="exp-body" id="exp-industry-body"><div class="exp-clip"><ul><li>Migrated a WordPress blog to static HTML, cutting page load time by roughly 30–40%.</li><li>Built responsive pages in HTML, CSS and JavaScript and fixed frontend issues with a team of developers.</li></ul></div></div></div><div class="exp-type">INDUSTRY</div></div>
+<div class="exp-row is-collapsible" id="exp-leadership"><div class="exp-date">JUN 2024 – MAY 2025</div><div class="exp-main"><h3><button class="exp-toggle" type="button" aria-expanded="false" aria-controls="exp-leadership-body">Media Head<span class="exp-mark" aria-hidden="true">+</span></button></h3><div class="exp-org">CAADS / CHRIST UNIVERSITY</div><div class="exp-body" id="exp-leadership-body"><div class="exp-clip"><ul><li>Ran 15 technical and non-technical events over 15 days at NEXUS on a ₹60,000 budget with zero overrun.</li><li>Led a 30-member team at Tech Utsav: 4 technical events in 2 days with 650+ students.</li></ul></div></div></div><div class="exp-type">LEADERSHIP</div></div>
+<div class="exp-row" id="exp-hackathon"><div class="exp-date">SEPT 2025</div><div class="exp-main"><h3>3rd place — IEEE Xplore and Evolve Hackathon</h3><div class="exp-org">CHRIST (DEEMED TO BE UNIVERSITY)</div></div><div class="exp-type">RECOGNITION</div></div>
+<div class="exp-row" id="exp-cert"><div class="exp-date">JUN 2025</div><div class="exp-main"><h3>Programming with Generative AI</h3><div class="exp-org">NPTEL / IISc BANGALORE</div></div><div class="exp-type">CERTIFICATION</div></div>
+<div class="exp-row" id="exp-edu"><div class="exp-date">2023 – 2027</div><div class="exp-main"><h3>B.Tech, Computer Science &amp; Engineering (AI/ML)</h3><div class="exp-org">CHRIST (DEEMED TO BE UNIVERSITY) / CGPA 8.78</div></div><div class="exp-type">EDUCATION</div></div>
+</div></div></section>
+
+<section id="contact" aria-labelledby="contact-title"><div class="wrap"><div class="contact-panel"><div><div class="eyebrow">Contact / collaboration</div><h2 id="contact-title" tabindex="-1">Have a good<br>problem to solve?</h2><p>Reach out about software engineering, backend or applied ML roles, or research collaboration. I speak English, Hindi and Urdu.</p>
+<div class="debrief" id="debrief"><h3>Your exploration</h3><p id="debrief-text"></p><div class="debrief-next" id="debrief-next"></div></div></div>
+<div class="contact-actions"><a class="contact-email" id="contact-email" href="mailto:askari.abidi.2005@gmail.com">askari.abidi.2005@gmail.com ↗</a>
+<div class="contact-row"><a class="btn primary" id="compose" href="mailto:askari.abidi.2005@gmail.com">WRITE AN EMAIL</a><button class="btn secondary" id="copy-email" type="button">COPY ADDRESS</button></div>
+<label class="opt"><input type="checkbox" id="mention" checked><span>Mention the missions I explored in the email draft. You can edit it before sending.</span></label>
+<div class="contact-socials"><a class="contact-social" href="https://github.com/AskariAbidi18" target="_blank" rel="noopener">GITHUB ↗</a><a class="contact-social" href="https://linkedin.com/in/askariabidi18" target="_blank" rel="noopener">LINKEDIN ↗</a><a class="contact-social" href="/Askari-Abidi-Resume.pdf" download>RESUME (PDF) ↓</a></div></div></div></div></section>
+</main>
+<footer><div class="wrap footer-inner"><span>© 2026 SYED MOHAMMAD ASKARI ABIDI</span><div class="footer-right"><span>BUILT WITH INTENTION.</span><span>BENGALURU, INDIA</span></div></div>
+<div class="wrap faint-row"><button type="button" class="faint-star" id="faint-star" aria-label="A faint star"><i aria-hidden="true"></i></button><p id="faint-msg" role="status"></p></div></footer>

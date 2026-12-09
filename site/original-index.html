@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b0b">
+<meta name="description" content="Askari Abidi — Software engineering, backend systems and applied machine learning.">
+<title>Askari Abidi — Software & Applied ML</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Geist:wght@400;500;600;650;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090b0b;--panel:#0e1110;--panel2:#111614;--line:#252c28;--line2:#39443d;--fg:#e9eee9;--muted:#a0aaa2;--dim:#68736b;--green:#b5f36b;--green2:#7fae4c;--amber:#d7a76a;--mono:'DM Mono',ui-monospace,monospace;--sans:'Geist',system-ui,sans-serif;--max:1240px;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{position:relative;isolation:isolate;margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.14;background-image:linear-gradient(rgba(190,220,190,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(190,220,190,.045) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 88%)}body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:8;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}a:hover{color:var(--green)}button,a{-webkit-tap-highlight-color:transparent}::selection{background:var(--green);color:#0a0d0a}:focus-visible{outline:2px solid var(--green);outline-offset:4px}.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}.mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.035em;color:var(--dim)}.eyebrow{display:flex;align-items:center;gap:10px;font:500 .72rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--green)}.eyebrow:before{content:"";width:22px;height:1px;background:var(--green)}.muted{color:var(--muted)}
+header{position:sticky;top:0;z-index:20;background:rgba(9,11,11,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:11px;font-weight:650;letter-spacing:-.03em}.brand-mark{width:27px;height:27px;border:1px solid var(--line2);display:grid;place-items:center;color:var(--green);font:500 .68rem var(--mono);position:relative}.brand-mark:after{content:"";position:absolute;width:5px;height:5px;background:var(--green);right:-3px;top:-3px}.navlinks{display:flex;gap:26px;color:var(--muted);font:400 .76rem var(--mono)}.navlinks a{transition:color .2s}.navlinks a:hover{color:var(--green)}.nav-right{display:flex;align-items:center;gap:16px}.availability{display:flex;align-items:center;gap:8px;color:var(--muted);font:400 .68rem var(--mono)}.dot{width:6px;height:6px;background:var(--green);border-radius:50%;box-shadow:0 0 10px #b5f36b80}.contact-link{border:1px solid var(--line2);padding:9px 13px;font:500 .7rem var(--mono);transition:.2s}.contact-link:hover{border-color:var(--green);color:var(--green)}
+.hero{min-height:calc(100svh - 68px);display:grid;grid-template-columns:.82fr 1.18fr;align-items:center;gap:30px;padding-top:62px;padding-bottom:72px;position:relative}.hero-copy{position:relative;z-index:2}.hero h1{font-size:clamp(3.8rem,8vw,7.2rem);line-height:.91;letter-spacing:-.085em;font-weight:650;margin:25px 0 22px}.hero h1 span{display:block;color:var(--green)}.hero-sub{font-size:clamp(1.05rem,1.8vw,1.28rem);letter-spacing:-.025em;font-weight:500;max-width:600px}.hero-desc{max-width:540px;color:var(--muted);font-size:.96rem;margin-top:14px}.hero-actions{display:flex;align-items:center;gap:12px;margin:30px 0 42px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 16px;font:500 .75rem var(--mono);border:1px solid var(--line2);transition:all .2s}.btn.primary{background:var(--green);color:#10150e;border-color:var(--green)}.btn.primary:hover{background:#d0ff9b;border-color:#d0ff9b;color:#10150e;transform:translateY(-2px)}.btn.secondary:hover{border-color:var(--green);color:var(--green);transform:translateY(-2px)}.btn .arrow{font-size:1rem}.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);max-width:620px}.stat{padding:17px 14px 0 0;border-right:1px solid var(--line);margin-right:14px}.stat:last-child{border:0;margin:0}.stat strong{display:block;font-size:1.55rem;line-height:1.2;font-weight:600;letter-spacing:-.06em}.stat span{display:block;margin-top:5px;font:400 .62rem var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
+.hero{grid-template-columns:1fr;min-height:calc(100svh - 68px);padding-top:80px;padding-bottom:88px;overflow:hidden}
+.hero-copy{max-width:690px;z-index:3}.hero h1{font-size:clamp(4.3rem,9vw,8rem)}
+#cosmic-webgl{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block;pointer-events:none;opacity:1}
+header{position:sticky;top:0;z-index:20}
+main,footer{position:relative;z-index:1} header{position:sticky;top:0;z-index:20}
+section{isolation:isolate}
+.hero{grid-template-columns:1fr;min-height:calc(100svh - 68px);padding-top:80px;padding-bottom:88px;overflow:hidden}
+.hero-copy{max-width:690px;z-index:3}.hero h1{font-size:clamp(4.3rem,9vw,8rem)}
+.project-visual{isolation:isolate}
+section{padding:104px 0;position:relative;z-index:1}.section-head{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:30px;padding-bottom:25px;border-bottom:1px solid var(--line)}.section-index{font:400 .68rem var(--mono);color:var(--green);margin-bottom:13px}.section-head h2{font-size:clamp(2.2rem,4vw,3.5rem);line-height:1;letter-spacing:-.07em;font-weight:600;margin:0}.section-head p{max-width:470px;margin:0 0 3px;color:var(--muted);font-size:.9rem}.project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:22px}.project{border:1px solid var(--line);background:linear-gradient(145deg,rgba(18,24,20,.9),rgba(12,15,13,.9));min-width:0;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}.project:hover{border-color:var(--line2);transform:translateY(-3px)}.project-visual{height:185px;position:relative;border-bottom:1px solid var(--line);background:#0b100d;overflow:hidden}.project-visual .visual-label{position:absolute;left:15px;top:13px;font:400 .6rem var(--mono);color:var(--dim);letter-spacing:.08em}.project-visual .visual-code{position:absolute;right:15px;top:13px;font:400 .6rem var(--mono);color:var(--green2)}.project-visual svg{width:100%;height:100%;display:block}.project-body{padding:22px 23px 20px;display:flex;flex-direction:column;flex:1}.project-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.project h3{font-size:1.22rem;letter-spacing:-.04em;font-weight:600;margin:0}.project-date{font:400 .62rem var(--mono);color:var(--dim);white-space:nowrap;padding-top:5px}.project p{color:var(--muted);font-size:.85rem;line-height:1.7;margin:11px 0 17px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}.tag{border:1px solid var(--line);padding:4px 7px;color:#aeb8af;font:400 .61rem var(--mono)}.project-foot{border-top:1px solid var(--line);margin-top:18px;padding-top:13px;display:flex;align-items:center;gap:8px;color:var(--green);font:400 .65rem var(--mono)}.project-foot:before{content:"↳";font-size:.9rem}
+.skills-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;margin-top:30px}.skills-intro{color:var(--muted);font-size:.9rem;max-width:340px}.skills-intro .big-index{font:400 4.6rem/.95 var(--mono);color:var(--green);letter-spacing:-.1em;margin:28px 0 12px}.skill-list{border-top:1px solid var(--line)}.skill-group{display:grid;grid-template-columns:155px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}.skill-group h3{font:400 .7rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--green);margin:4px 0}.skill-items{display:flex;flex-wrap:wrap;gap:8px}.skill-items span{color:var(--muted);font-size:.83rem;padding:3px 0}.skill-items span:not(:last-child):after{content:" /";color:var(--dim);margin-left:8px}
+.experience-list{margin-top:26px;border-top:1px solid var(--line)}.experience-row{display:grid;grid-template-columns:190px 1fr 130px;gap:25px;padding:25px 0;border-bottom:1px solid var(--line)}.exp-date{font:400 .68rem var(--mono);color:var(--dim);padding-top:5px}.exp-main h3{font-size:1.08rem;letter-spacing:-.025em;font-weight:600;margin:0}.exp-org{color:var(--green2);font:400 .68rem var(--mono);margin-top:4px}.exp-main ul{margin:12px 0 0;padding-left:17px;color:var(--muted);font-size:.84rem;display:grid;gap:5px}.exp-main li::marker{color:var(--green2)}.exp-type{font:400 .62rem var(--mono);color:var(--dim);text-align:right;padding-top:5px}
+.contact-panel{border:1px solid var(--line2);background:linear-gradient(125deg,#111813,#0b0e0c 70%);padding:clamp(30px,6vw,70px);display:grid;grid-template-columns:1fr auto;align-items:end;gap:30px;position:relative;overflow:hidden}.contact-panel:after{content:"01000001 01010011 01001011 01000001 01010010 01001001";position:absolute;right:25px;top:20px;white-space:nowrap;font:400 .62rem var(--mono);color:#52604f;opacity:.45;letter-spacing:.16em}.contact-panel h2{font-size:clamp(2.3rem,5vw,4.4rem);letter-spacing:-.075em;line-height:.98;margin:15px 0}.contact-panel p{max-width:510px;color:var(--muted);font-size:.9rem}.contact-actions{display:flex;flex-direction:column;align-items:flex-start;gap:10px;position:relative;z-index:1}.contact-email{font:400 .76rem var(--mono);color:var(--green);border-bottom:1px solid #78985d;padding-bottom:5px}.contact-social{font:400 .7rem var(--mono);color:var(--muted)}footer{position:relative;z-index:1;padding:25px 0 35px;color:var(--dim);font:400 .64rem var(--mono)}.footer-inner{border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-right{display:flex;gap:18px}
+@media(max-width:850px){.navlinks{display:none}.hero{grid-template-columns:1fr;gap:35px;padding-top:65px}section-head{grid-template-columns:1fr;gap:14px}.skills-layout{grid-template-columns:1fr;gap:28px}.skills-intro .big-index{font-size:3.5rem;margin:17px 0 8px}.contact-panel{grid-template-columns:1fr}.contact-actions{flex-direction:row;flex-wrap:wrap;align-items:center}.experience-row{grid-template-columns:140px 1fr}.exp-type{display:none}}
+@media(max-width:560px){.wrap{width:min(var(--max),calc(100% - 34px))}.nav{height:60px}.availability{display:none}.hero{min-height:auto;padding-top:55px;padding-bottom:60px}.hero h1{font-size:clamp(3.6rem,16vw,5.4rem)}.hero-stats{grid-template-columns:repeat(2,1fr);row-gap:15px}.stat:nth-child(2){border:0}.hero-actions{margin:25px 0 34px}.btn{padding:11px 12px}section{padding:76px 0}.project-grid{grid-template-columns:1fr}.project-visual{height:165px}.skill-group{grid-template-columns:1fr;gap:9px;padding:16px 0}.experience-row{grid-template-columns:1fr;gap:8px;padding:21px 0}.exp-date{padding:0}.contact-panel{padding:30px 22px}.contact-panel:after{font-size:.48rem;right:12px}.footer-inner{flex-direction:column;gap:9px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Cosmic atmosphere stays behind the interface; content gets a quiet readability layer. */
+section:not(.hero)::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(9,11,11,.28),rgba(9,11,11,.48) 48%,rgba(9,11,11,.30))}
+.section-head,.project-grid,.skills-layout,.experience-list,.contact-panel{position:relative}
+.project{background:linear-gradient(145deg,rgba(14,18,16,.94),rgba(9,12,11,.94))}
+.project-visual{background:rgba(8,12,10,.78)}
+.experience-row{background:linear-gradient(90deg,rgba(9,11,11,.32),rgba(9,11,11,.08));padding-left:12px;padding-right:12px}
+.skill-group{background:linear-gradient(90deg,rgba(9,11,11,.28),transparent);padding-left:12px;padding-right:12px}
+.scroll-progress{position:fixed;z-index:30;top:0;left:0;height:2px;width:100%;transform-origin:left;transform:scaleX(0);background:var(--green);box-shadow:0 0 12px #b5f36b80;pointer-events:none}
+.interaction-bar{position:fixed;z-index:25;right:22px;bottom:20px;display:flex;align-items:center;gap:7px;padding:7px;border:1px solid rgba(111,133,112,.42);background:rgba(8,12,10,.88);backdrop-filter:blur(16px);box-shadow:0 12px 40px #0006}
+.interaction-bar .bar-label{font:400 .58rem var(--mono);letter-spacing:.08em;color:var(--dim);padding:0 8px}
+.icon-action{width:34px;height:32px;border:1px solid transparent;background:transparent;color:var(--muted);font:500 .8rem var(--mono);cursor:pointer;transition:.2s}
+.icon-action:hover,.icon-action[aria-pressed="true"]{border-color:var(--line2);color:var(--green);background:#b5f36b0d}
+.project-tools{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:22px;flex-wrap:wrap}
+.project-filters{display:flex;gap:7px;flex-wrap:wrap}
+.filter-btn{border:1px solid var(--line);background:rgba(9,12,10,.82);color:var(--muted);padding:8px 12px;font:400 .64rem var(--mono);cursor:pointer;transition:.2s}
+.filter-btn:hover,.filter-btn[aria-pressed="true"]{border-color:var(--green2);color:var(--green);background:#b5f36b0d}
+.project-count{font:400 .62rem var(--mono);color:var(--dim)}
+.project{transition:opacity .22s,border-color .2s,transform .2s}
+.project[hidden]{display:none}
+.project-inspect{align-self:flex-start;margin-top:16px;padding:8px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--green);font:400 .65rem var(--mono);cursor:pointer;text-align:left;width:100%}
+.project-inspect:hover{color:#d0ff9b}
+.project-inspect span{display:inline-block;transition:transform .2s}
+.project-inspect[aria-expanded="true"] span{transform:rotate(90deg)}
+.project-detail{margin-top:12px;padding:14px 15px;border:1px solid var(--line);background:rgba(5,9,7,.62);color:var(--muted);font-size:.79rem;line-height:1.65}
+.project-detail[hidden]{display:none}
+.project-detail strong{display:block;color:var(--fg);font:400 .62rem var(--mono);letter-spacing:.06em;margin-bottom:7px}
+.project-detail ul{margin:0;padding-left:17px;display:grid;gap:5px}
+.skill-items span{cursor:pointer;border-bottom:1px dashed transparent;transition:color .18s,border-color .18s}
+.skill-items span:hover,.skill-items span.is-selected{color:var(--green);border-color:var(--green2)}
+.skill-inspector{margin-top:18px;padding:13px 15px;border-left:2px solid var(--green2);background:rgba(6,10,8,.68);font-size:.78rem;color:var(--muted);min-height:48px}
+.skill-inspector b{font:400 .65rem var(--mono);color:var(--green);display:block;margin-bottom:4px}
+.command-overlay{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.64);backdrop-filter:blur(9px);display:none;align-items:flex-start;justify-content:center;padding:15vh 18px 24px}
+.command-overlay.open{display:flex}
+.command-box{width:min(540px,100%);border:1px solid var(--line2);background:#0b100d;box-shadow:0 24px 90px #000b}
+.command-head{padding:15px 17px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.command-head input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--fg);font:400 .85rem var(--sans)}
+.command-head input::placeholder{color:var(--dim)}
+.command-list{padding:7px;display:grid;gap:3px}
+.command-item{display:flex;justify-content:space-between;gap:15px;width:100%;padding:12px;border:1px solid transparent;background:transparent;color:var(--muted);text-align:left;font:400 .76rem var(--mono);cursor:pointer}
+.command-item:hover,.command-item:focus-visible{border-color:var(--line2);background:#b5f36b0b;color:var(--green)}
+.command-item small{color:var(--dim)}
+.command-foot{padding:10px 15px;border-top:1px solid var(--line);font:400 .58rem var(--mono);color:var(--dim)}
+.navlinks a[aria-current="location"]{color:var(--green)}
+@media(max-width:600px){.interaction-bar{right:12px;bottom:12px}.interaction-bar .bar-label{display:none}.experience-row{padding-left:0;padding-right:0}.skill-group{padding-left:0;padding-right:0}.command-overlay{padding-top:10vh}}
+
+
+/* Hands-on project labs */
+.project-lab-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:10px;padding:11px 12px;border:1px solid #52634f;background:linear-gradient(100deg,rgba(181,243,107,.12),rgba(181,243,107,.025));color:var(--green);font:500 .66rem var(--mono);letter-spacing:.07em;text-align:left;cursor:pointer;transition:.2s}
+.project-lab-toggle:hover,.project-lab-toggle[aria-expanded="true"]{border-color:var(--green);background:rgba(181,243,107,.14);box-shadow:0 0 22px #b5f36b12}
+.project-lab-toggle .lab-arrow{font-size:1rem;transition:transform .2s}
+.project-lab-toggle[aria-expanded="true"] .lab-arrow{transform:rotate(90deg)}
+.project-lab{margin-top:10px;border:1px solid var(--line2);background:radial-gradient(ellipse at 85% 0%,rgba(181,243,107,.055),transparent 48%),rgba(4,8,6,.94);padding:15px;overflow:hidden}
+.project-lab[hidden]{display:none}
+.lab-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;font:400 .58rem var(--mono);color:var(--dim);letter-spacing:.08em}
+.lab-live{display:inline-flex;align-items:center;gap:6px;color:var(--green)}
+.lab-live:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--green);box-shadow:0 0 9px var(--green)}
+.lab-prompt{color:var(--fg);font-size:.83rem;font-weight:550;margin:0 0 12px}
+.lab-controls{display:flex;gap:7px;flex-wrap:wrap}
+.lab-choice,.lab-action{border:1px solid var(--line2);background:#111813;color:var(--muted);padding:8px 10px;font:400 .64rem var(--mono);cursor:pointer;transition:.18s}
+.lab-choice:hover,.lab-choice[aria-pressed="true"]{border-color:var(--green2);color:var(--green);background:#b5f36b12}
+.lab-action{background:var(--green);border-color:var(--green);color:#10150e;font-weight:500}
+.lab-action:hover{background:#d0ff9b}
+.lab-output{margin-top:12px;min-height:62px;border-top:1px solid var(--line);padding-top:11px;color:var(--muted);font-size:.75rem;line-height:1.65}
+.lab-output strong{color:var(--green);font:500 .66rem var(--mono)}
+.lab-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.lab-metric{border:1px solid var(--line);padding:8px;background:#0a100c}
+.lab-metric b{display:block;color:var(--fg);font-size:1rem;letter-spacing:-.04em}
+.lab-metric span{display:block;color:var(--dim);font:400 .55rem var(--mono);margin-top:3px;text-transform:uppercase}
+.lab-meter{height:5px;background:#1c2820;margin-top:9px;overflow:hidden}
+.lab-meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green2),var(--green));transition:width .45s}
+.lab-hint{font:400 .58rem var(--mono);color:var(--dim);margin-top:10px}
+.lab-range{width:100%;accent-color:var(--green);cursor:pointer}
+.lab-range-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin:10px 0;color:var(--muted);font-size:.72rem}
+.lab-range-row output{font:400 .68rem var(--mono);color:var(--green)}
+.lab-node-map{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
+.lab-node{border:1px solid var(--line);padding:9px 5px;text-align:center;color:var(--dim);font:400 .58rem var(--mono);background:#0a100c}
+.lab-node.active{border-color:var(--green2);color:var(--green);box-shadow:inset 0 0 14px #b5f36b0c}
+.lab-task-track{display:flex;gap:4px;flex-wrap:wrap;margin-top:10px}
+.lab-task{width:12px;height:12px;border:1px solid #465447;background:#151d17}
+.lab-task.done{background:var(--green2);border-color:var(--green)}
+.lab-task.retry{background:var(--amber);border-color:var(--amber)}
+@media(max-width:560px){.project-lab{padding:12px}.lab-metrics{grid-template-columns:repeat(3,1fr)}}
+
+</style>
+</head>
+<body>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+<div class="interaction-bar" aria-label="Portfolio interaction controls">
+<span class="bar-label">NAVIGATE</span>
+<button class="icon-action" type="button" id="open-command" aria-label="Open command palette" title="Command palette (Ctrl+K)">⌘K</button>
+<button class="icon-action" type="button" id="back-top" aria-label="Back to top" title="Back to top">↑</button>
+</div>
+<div class="command-overlay" id="command-overlay" role="dialog" aria-modal="true" aria-label="Portfolio command palette">
+<div class="command-box"><div class="command-head"><span class="mono">⌘</span><input id="command-input" type="text" placeholder="Jump to a section or find a project…" autocomplete="off"></div>
+<div class="command-list" id="command-list">
+<button class="command-item" type="button" data-target="#top">Home <small>01 / INTRO</small></button>
+<button class="command-item" type="button" data-target="#projects">Selected work <small>02 / PROJECTS</small></button>
+<button class="command-item" type="button" data-target="#skills">Capabilities <small>03 / SKILLS</small></button>
+<button class="command-item" type="button" data-target="#experience">Experience <small>04 / TIMELINE</small></button>
+<button class="command-item" type="button" data-target="#contact">Contact <small>05 / CONNECT</small></button>
+</div><div class="command-foot">ENTER TO OPEN · ESC TO CLOSE · CTRL / ⌘ + K</div></div></div>
+<canvas id="cosmic-webgl" aria-hidden="true"></canvas>
+<header><div class="wrap nav"><a class="brand" href="#top" aria-label="Askari Abidi home"><span class="brand-mark">AA</span><span>Askari Abidi</span></a><nav class="navlinks" aria-label="Main navigation"><a href="#projects">Projects</a><a href="#skills">Capabilities</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav><div class="nav-right"><span class="availability"><i class="dot"></i> OPEN TO OPPORTUNITIES</span><a class="contact-link" href="#contact">LET'S TALK ↗</a></div></div></header>
+<main>
+<section class="hero wrap" id="top">
+ <div class="hero-copy"><div class="eyebrow">SOFTWARE ENGINEERING / APPLIED ML</div><h1>Askari<span>Abidi.</span></h1><p class="hero-sub">I build backend systems, intelligent software and the infrastructure between them.</p><p class="hero-desc">Computer Science (AI/ML) undergraduate at CHRIST University, Bengaluru. Interested in reliable systems, practical machine learning and algorithms that solve real problems.</p><div class="hero-actions"><a class="btn primary" href="#projects">EXPLORE WORK <span class="arrow">↘</span></a><a class="btn secondary" href="https://linkedin.com/in/askariabidi18" target="_blank" rel="noopener">LINKEDIN ↗</a></div><div class="hero-stats"><div class="stat"><strong>8.78</strong><span>CGPA / 10</span></div><div class="stat"><strong>94%</strong><span>Model accuracy</span></div><div class="stat"><strong>70+</strong><span>PyPI downloads</span></div><div class="stat"><strong>650+</strong><span>Students reached</span></div></div></div>
+
+</section>
+<section id="projects"><div class="wrap"><div class="section-head"><div><div class="section-index">01 — SELECTED WORK</div><h2>Built, tested<br>& iterated.</h2></div><p>A selection of systems and applied ML projects. I care about the architecture underneath the interface: how data moves, how components fail and how the whole thing behaves under pressure.</p></div>
+<div class="project-tools"><div class="project-filters" role="group" aria-label="Filter projects">
+<button class="filter-btn" type="button" data-filter="all" aria-pressed="true">ALL SYSTEMS</button>
+<button class="filter-btn" type="button" data-filter="systems" aria-pressed="false">SYSTEMS</button>
+<button class="filter-btn" type="button" data-filter="ml" aria-pressed="false">APPLIED ML</button>
+</div><span class="project-count" id="project-count">04 / 04 PROJECTS</span></div>
+<div class="project-grid">
+<article class="project" data-category="systems"><div class="project-visual"><span class="visual-label">GRAPH ROUTING / CAMPUS MODEL</span><span class="visual-code">A* / H(N)</span><svg viewBox="0 0 560 185" fill="none" aria-hidden="true"><g stroke="#334139" stroke-width="1.2"><path d="M74 130 145 75 225 104 294 45 380 78 470 38M74 130 168 155 225 104 275 148 380 78 430 145 470 38M145 75 168 155M294 45 275 148M380 78 430 145"/><path d="M74 130 145 75 225 104 294 45 380 78 430 145" stroke="#b5f36b" stroke-width="2" stroke-dasharray="5 5"/></g><g fill="#0b100d" stroke="#7fae4c" stroke-width="1.5"><circle cx="74" cy="130" r="5"/><circle cx="145" cy="75" r="4"/><circle cx="225" cy="104" r="5"/><circle cx="294" cy="45" r="4"/><circle cx="380" cy="78" r="5"/><circle cx="430" cy="145" r="4"/><circle cx="470" cy="38" r="5"/><circle cx="168" cy="155" r="3"/><circle cx="275" cy="148" r="3"/></g><g fill="#b5f36b" font-family="monospace" font-size="9"><text x="60" y="151">START</text><text x="444" y="25">DEST</text><text x="240" y="92">PATH COST</text></g><g stroke="#26352b"><path d="M0 170H560M0 20H560" stroke-dasharray="2 7"/></g></svg></div><div class="project-body"><div class="project-top"><h3>Campus Navigation Platform</h3><span class="project-date">MAY – OCT 2026</span></div><p>A full-stack navigation platform for a university campus. A hand-modelled graph of walkable paths is routed with custom A* and Haversine distance, behind modular REST APIs for navigation, QR-based location detection and events.</p><div class="tags"><span class="tag">React</span><span class="tag">FastAPI</span><span class="tag">Mapbox</span><span class="tag">DuckDB</span><span class="tag">NetworkX</span></div><div class="project-foot">CUSTOM A* OVER A MODELLED CAMPUS GRAPH</div><button class="project-inspect" type="button" aria-expanded="false">INSPECT SYSTEM <span>↗</span></button><div class="project-detail" hidden><strong>UNDER THE HOOD</strong><ul><li>A hand-modelled graph represents walkable campus paths.</li><li>A* selects routes using Haversine distance as the heuristic.</li><li>React and Mapbox handle the client experience; FastAPI exposes navigation, QR-location and event APIs.</li></ul></div><button class="project-lab-toggle" type="button" aria-expanded="false" aria-controls="lab-campus">PLAY ROUTE CHALLENGE <span class="lab-arrow">↗</span></button>
+<div class="project-lab" id="lab-campus" hidden>
+ <div class="lab-topline"><span>FIELD SIMULATOR / 01</span><span class="lab-live">ROUTING ONLINE</span></div>
+ <p class="lab-prompt">A lecture starts in 6 minutes. Pick the route that gets you there fastest.</p>
+ <div class="lab-node-map"><div class="lab-node active">START</div><div class="lab-node">JUNCTION A</div><div class="lab-node">JUNCTION B</div><div class="lab-node">LECTURE HALL</div></div>
+ <div class="lab-controls" role="group" aria-label="Choose campus route">
+  <button class="lab-choice" type="button" data-route="A" aria-pressed="false">ROUTE A · 520 m</button>
+  <button class="lab-choice" type="button" data-route="B" aria-pressed="false">ROUTE B · 410 m</button>
+  <button class="lab-choice" type="button" data-route="C" aria-pressed="false">ROUTE C · 460 m</button>
+ </div>
+ <div class="lab-output" id="campus-output" aria-live="polite">Choose a route to run the A* comparison. One route has a lower estimated cost.</div>
+ <div class="lab-hint">SIMULATED CAMPUS GRAPH · DISTANCES ARE GAME DATA, NOT LIVE CAMPUS ROUTES</div>
+</div></div></article>
+<article class="project" data-category="systems"><div class="project-visual"><span class="visual-label">DISTRIBUTED TASK PROCESSING</span><span class="visual-code">ASYNC / WORKERS</span><svg viewBox="0 0 560 185" fill="none" aria-hidden="true"><g stroke="#3a493f" stroke-width="1"><rect x="25" y="65" width="92" height="53"/><rect x="177" y="65" width="92" height="53"/><rect x="345" y="24" width="78" height="43"/><rect x="345" y="75" width="78" height="43"/><rect x="345" y="126" width="78" height="43"/><rect x="470" y="65" width="65" height="53"/></g><g stroke="#b5f36b" stroke-width="1.5"><path d="M117 91H177M269 91H310V45H345M310 91H345M310 91V147H345M423 45H447V91H470M423 96H470M423 147H447V91"/><path d="M168 86 177 91 168 96M461 86 470 91 461 96"/></g><g fill="#dce8dc" font-family="monospace" font-size="9" text-anchor="middle"><text x="71" y="87">API</text><text x="71" y="101" fill="#7fae4c">PRODUCER</text><text x="223" y="87">REDIS</text><text x="223" y="101" fill="#7fae4c">QUEUE</text><text x="384" y="42">WORKER 01</text><text x="384" y="93">WORKER 02</text><text x="384" y="144">WORKER N</text><text x="502" y="87">POSTGRES</text><text x="502" y="101" fill="#7fae4c">STORE</text></g><g fill="#b5f36b"><circle cx="310" cy="91" r="3"/><circle cx="447" cy="91" r="3"/></g></svg></div><div class="project-body"><div class="project-top"><h3>AsyncForge</h3><span class="project-date">JUL 2026 – PRESENT</span></div><p>A distributed task processing framework with worker pools, Redis-backed queues, configurable retries and PostgreSQL persistence, plus a pluggable middleware layer for existing applications.</p><div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Redis</span><span class="tag">PostgreSQL</span></div><div class="project-foot">CONCURRENT WORKERS / RETRY-AWARE EXECUTION</div><button class="project-inspect" type="button" aria-expanded="false">INSPECT SYSTEM <span>↗</span></button><div class="project-detail" hidden><strong>UNDER THE HOOD</strong><ul><li>Redis-backed queues decouple producers from worker execution.</li><li>Worker pools process tasks with configurable retries.</li><li>PostgreSQL persists task state; middleware keeps integrations pluggable.</li></ul></div><button class="project-lab-toggle" type="button" aria-expanded="false" aria-controls="lab-async">RUN WORKER SIMULATION <span class="lab-arrow">↗</span></button>
+<div class="project-lab" id="lab-async" hidden>
+ <div class="lab-topline"><span>QUEUE CONTROL / 02</span><span class="lab-live">REDIS QUEUE MOCK</span></div>
+ <p class="lab-prompt">You have 12 incoming jobs. Configure the worker pool, then dispatch.</p>
+ <div class="lab-controls" role="group" aria-label="Worker count">
+  <button class="lab-choice" data-workers="1" aria-pressed="false" type="button">1 WORKER</button>
+  <button class="lab-choice" data-workers="2" aria-pressed="true" type="button">2 WORKERS</button>
+  <button class="lab-choice" data-workers="4" aria-pressed="false" type="button">4 WORKERS</button>
+ </div>
+ <div class="lab-task-track" id="async-tasks" aria-label="Task queue"></div>
+ <div class="lab-controls" style="margin-top:12px"><button class="lab-action" id="async-run" type="button">DISPATCH 12 JOBS</button><button class="lab-choice" id="async-reset" type="button">RESET QUEUE</button></div>
+ <div class="lab-output" id="async-output" aria-live="polite">Select a worker count and dispatch the queue to see throughput and retry behaviour.</div>
+ <div class="lab-hint">ILLUSTRATIVE QUEUE SIMULATION · NOT A LIVE BENCHMARK OF ASYNCFORGE</div>
+</div></div></article>
+<article class="project" data-category="ml"><div class="project-visual"><span class="visual-label">FROM NUMPY TO MODEL</span><span class="visual-code">BAREMETAL / ML</span><svg viewBox="0 0 560 185" fill="none" aria-hidden="true"><g stroke="#34443a" stroke-width="1"><rect x="24" y="61" width="90" height="60"/><rect x="158" y="61" width="90" height="60"/><rect x="292" y="61" width="90" height="60"/><rect x="426" y="61" width="110" height="60"/></g><g stroke="#b5f36b" stroke-width="1.5"><path d="M114 91H158M248 91H292M382 91H426"/><path d="M149 86 158 91 149 96M283 86 292 91 283 96M417 86 426 91 417 96"/></g><g fill="#dce8dc" font-family="monospace" font-size="10" text-anchor="middle"><text x="69" y="86">DATA</text><text x="69" y="101" fill="#7fae4c">TRANSFORM</text><text x="203" y="86">FEATURES</text><text x="203" y="101" fill="#7fae4c">ENGINEERING</text><text x="337" y="86">MODEL</text><text x="337" y="101" fill="#7fae4c">FIT / PREDICT</text><text x="481" y="86">EVALUATION</text><text x="481" y="101" fill="#7fae4c">METRICS</text></g><g fill="#526455" font-family="monospace" font-size="8"><text x="25" y="43">01 / INPUT</text><text x="158" y="43">02 / PIPELINE</text><text x="292" y="43">03 / ESTIMATOR</text><text x="426" y="43">04 / OUTPUT</text></g></svg></div><div class="project-body"><div class="project-top"><h3>BareMetalML</h3><span class="project-date">JUN 2025 – JUL 2026</span></div><p>A scikit-learn-inspired machine learning framework written from scratch with only NumPy. Reusable BaseModel and BaseTransformer abstractions, plus scaling, encoding, polynomial features and train–test splitting.</p><div class="tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">PyPI</span></div><div class="project-foot">70+ ORGANIC DOWNLOADS ON PYPI</div><button class="project-inspect" type="button" aria-expanded="false">INSPECT SYSTEM <span>↗</span></button><div class="project-detail" hidden><strong>UNDER THE HOOD</strong><ul><li>NumPy provides the numerical foundation without a scikit-learn dependency.</li><li>BaseModel and BaseTransformer define reusable abstractions.</li><li>The pipeline includes scaling, encoding, polynomial features and train–test splitting.</li></ul></div><button class="project-lab-toggle" type="button" aria-expanded="false" aria-controls="lab-ml">BUILD A MODEL PIPELINE <span class="lab-arrow">↗</span></button>
+<div class="project-lab" id="lab-ml" hidden>
+ <div class="lab-topline"><span>PIPELINE WORKBENCH / 03</span><span class="lab-live">NUMPY ENGINE MOCK</span></div>
+ <p class="lab-prompt">Choose transformations before fitting the model. Can you improve the validation score?</p>
+ <div class="lab-controls" role="group" aria-label="Pipeline transforms">
+  <button class="lab-choice" type="button" data-ml="scale" aria-pressed="true">+ SCALING</button>
+  <button class="lab-choice" type="button" data-ml="encode" aria-pressed="false">+ ENCODING</button>
+  <button class="lab-choice" type="button" data-ml="poly" aria-pressed="false">+ POLYNOMIAL</button>
+ </div>
+ <div class="lab-node-map"><div class="lab-node active" id="ml-data">DATA</div><div class="lab-node active" id="ml-transform">TRANSFORM</div><div class="lab-node" id="ml-fit">FIT</div><div class="lab-node" id="ml-score">SCORE</div></div>
+ <div class="lab-controls"><button class="lab-action" id="ml-run" type="button">FIT PIPELINE</button><button class="lab-choice" id="ml-reset" type="button">CLEAR</button></div>
+ <div class="lab-output" id="ml-output" aria-live="polite">Pipeline is untrained. Enable transformations and fit to inspect the demo evaluation.</div>
+ <div class="lab-hint">SYNTHETIC TEACHING EXAMPLE · SCORE IS NOT A MEASURED BAREMETALML RESULT</div>
+</div></div></article>
+<article class="project" data-category="ml"><div class="project-visual"><span class="visual-label">POSTURE RISK / SIGNAL ANALYSIS</span><span class="visual-code">ERGONOMICS / AI</span><svg viewBox="0 0 560 185" fill="none" aria-hidden="true"><g stroke="#334139" stroke-width="1"><path d="M35 145H525M35 35V145"/><path d="M35 117 85 111 135 122 185 88 235 95 285 62 335 78 385 46 435 57 485 30" stroke="#b5f36b" stroke-width="2"/><path d="M35 145 85 135 135 139 185 120 235 128 285 105 335 114 385 94 435 100 485 81" stroke="#7fae4c" stroke-dasharray="3 5"/></g><g fill="#b5f36b"><circle cx="185" cy="88" r="3"/><circle cx="285" cy="62" r="3"/><circle cx="385" cy="46" r="3"/><circle cx="485" cy="30" r="3"/></g><g fill="#758277" font-family="monospace" font-size="9"><text x="35" y="23">RISK INDEX</text><text x="485" y="165" text-anchor="end">FEATURE SIGNAL →</text><text x="43" y="160">LOW</text><text x="483" y="23" text-anchor="end">HIGH</text></g></svg></div><div class="project-body"><div class="project-top"><h3>ErgoCare AI</h3><span class="project-date">JUN 2025 – JUL 2026</span></div><p>Predicts musculoskeletal risk from questionnaire data using engineered features like the Posture Risk Index and Cognitive Load Score, with transparent recommendations from ML, rules and RAG.</p><div class="tags"><span class="tag">Python</span><span class="tag">XGBoost</span><span class="tag">RAG</span></div><div class="project-foot">94% ACCURACY ACROSS 60+ PARTICIPANTS</div><button class="project-inspect" type="button" aria-expanded="false">INSPECT SYSTEM <span>↗</span></button><div class="project-detail" hidden><strong>UNDER THE HOOD</strong><ul><li>Questionnaire inputs are transformed into posture and cognitive-load features.</li><li>XGBoost predictions are paired with rule-based recommendations.</li><li>RAG supports transparent, contextual explanations.</li></ul></div><button class="project-lab-toggle" type="button" aria-expanded="false" aria-controls="lab-ergo">TEST THE RISK MODEL <span class="lab-arrow">↗</span></button>
+<div class="project-lab" id="lab-ergo" hidden>
+ <div class="lab-topline"><span>ERGONOMIC SIGNAL LAB / 04</span><span class="lab-live">FEATURE EXPLORER</span></div>
+ <p class="lab-prompt">Adjust the sample inputs and see how the illustrative risk profile changes.</p>
+ <label class="lab-range-row">Posture strain <input class="lab-range" id="ergo-posture" type="range" min="0" max="100" value="35"><output id="ergo-posture-value">35</output></label>
+ <label class="lab-range-row">Cognitive load <input class="lab-range" id="ergo-load" type="range" min="0" max="100" value="45"><output id="ergo-load-value">45</output></label>
+ <label class="lab-range-row">Repetitive activity <input class="lab-range" id="ergo-repeat" type="range" min="0" max="100" value="25"><output id="ergo-repeat-value">25</output></label>
+ <div class="lab-meter"><i id="ergo-meter"></i></div>
+ <div class="lab-output" id="ergo-output" aria-live="polite">Sample risk index: 36 / 100. Move the sliders to explore how engineered inputs affect the score.</div>
+ <div class="lab-hint">CONCEPT DEMO ONLY · NOT A CLINICAL OR ERGONOMIC ASSESSMENT</div>
+</div></div></article>
+</div></div></section>
+<section id="skills"><div class="wrap"><div class="section-head"><div><div class="section-index">02 — TECHNICAL RANGE</div><h2>Tools are tools.<br>Foundations matter.</h2></div><p>My working toolkit spans backend engineering and applied ML, supported by core computer science fundamentals.</p></div><div class="skills-layout"><div class="skills-intro"><div class="big-index">06<span style="color:var(--dim)">/</span>00</div><p>Areas of practice, from low-level problem solving to building and shipping full-stack systems.</p></div><div class="skill-list"><div class="skill-group"><h3>01 / Languages</h3><div class="skill-items"><span>Python</span><span>Java</span><span>SQL</span><span>C</span></div></div><div class="skill-group"><h3>02 / Machine learning</h3><div class="skill-items"><span>NumPy</span><span>Pandas</span><span>scikit-learn</span><span>TensorFlow</span><span>PyTorch</span><span>XGBoost</span><span>RAG</span></div></div><div class="skill-group"><h3>03 / Backend</h3><div class="skill-items"><span>FastAPI</span><span>REST APIs</span><span>Redis</span><span>PostgreSQL</span><span>DuckDB</span></div></div><div class="skill-group"><h3>04 / Frontend</h3><div class="skill-items"><span>React</span><span>JavaScript</span><span>HTML / CSS</span><span>Mapbox</span></div></div><div class="skill-group"><h3>05 / Tooling</h3><div class="skill-items"><span>Git</span><span>GitHub</span><span>Linux</span><span>Docker</span></div></div><div class="skill-group"><h3>06 / Foundations</h3><div class="skill-items"><span>Data structures</span><span>Algorithms</span><span>Operating systems</span><span>DBMS</span><span>Computer networks</span><span>Distributed systems</span></div></div></div><div class="skill-inspector" id="skill-inspector" aria-live="polite"><b>SKILL INSPECTOR</b>Select a technology to explore its role in the portfolio.</div></div></div></section>
+<section id="experience"><div class="wrap"><div class="section-head"><div><div class="section-index">03 — EXPERIENCE & MILESTONES</div><h2>Where I’ve<br>put in the work.</h2></div><p>Research, industry experience, student leadership and technical recognition.</p></div><div class="experience-list">
+<div class="experience-row"><div class="exp-date">MAY – OCT 2026</div><div class="exp-main"><h3>Research Assistant Intern</h3><div class="exp-org">CHRIST UNIVERSITY / CENTRE FOR RESEARCH</div><ul><li>Designed a full-stack campus navigation platform with React, FastAPI, Mapbox and DuckDB.</li><li>Built a graph routing engine with NetworkX, A* pathfinding and Haversine distance.</li><li>Shipped REST APIs for navigation, QR-based location detection and event management.</li></ul></div><div class="exp-type">RESEARCH</div></div>
+<div class="experience-row"><div class="exp-date">APR – MAY 2025</div><div class="exp-main"><h3>Frontend Developer Intern</h3><div class="exp-org">ILOGIC WEB CONSULTANCIES / NOIDA</div><ul><li>Migrated a WordPress blog to static HTML, cutting page load time by roughly 30–40%.</li><li>Built responsive pages in HTML, CSS and JavaScript and fixed frontend issues with a team of developers.</li></ul></div><div class="exp-type">INDUSTRY</div></div>
+<div class="experience-row"><div class="exp-date">JUN 2024 – MAY 2025</div><div class="exp-main"><h3>Media Head</h3><div class="exp-org">CAADS / CHRIST UNIVERSITY</div><ul><li>Ran 15 technical and non-technical events over 15 days at NEXUS on a ₹60,000 budget with zero overrun.</li><li>Led a 30-member team at Tech Utsav: 4 technical events in 2 days with 650+ students.</li></ul></div><div class="exp-type">LEADERSHIP</div></div>
+<div class="experience-row"><div class="exp-date">SEPT 2025</div><div class="exp-main"><h3>3rd place — IEEE Xplore and Evolve Hackathon</h3><div class="exp-org">CHRIST (DEEMED TO BE UNIVERSITY)</div></div><div class="exp-type">RECOGNITION</div></div>
+<div class="experience-row"><div class="exp-date">JUN 2025</div><div class="exp-main"><h3>Programming with Generative AI</h3><div class="exp-org">NPTEL / IISc BANGALORE</div></div><div class="exp-type">CERTIFICATION</div></div>
+<div class="experience-row"><div class="exp-date">2023 – 2027</div><div class="exp-main"><h3>B.Tech, Computer Science & Engineering (AI/ML)</h3><div class="exp-org">CHRIST (DEEMED TO BE UNIVERSITY) / CGPA 8.78</div></div><div class="exp-type">EDUCATION</div></div>
+</div></div></section>
+<section id="contact"><div class="wrap"><div class="contact-panel"><div><div class="eyebrow">04 — CONTACT / COLLABORATION</div><h2>Have a good<br>problem to solve?</h2><p>Reach out about software engineering, backend or applied ML roles, or research collaboration. I speak English, Hindi and Urdu.</p></div><div class="contact-actions"><a class="contact-email" href="mailto:askari.abidi.2005@gmail.com">askari.abidi.2005@gmail.com ↗</a><a class="contact-social" href="https://linkedin.com/in/askariabidi18" target="_blank" rel="noopener">LINKEDIN ↗</a></div></div></div></section>
+</main>
+<footer><div class="wrap footer-inner"><span>© 2026 SYED MOHAMMAD ASKARI ABIDI</span><div class="footer-right"><span>BUILT WITH INTENTION.</span><span>BENGALURU, INDIA</span></div></div></footer>
+<script>
+(() => {
+  const $ = (s, root=document) => root.querySelector(s);
+  const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+
+  // Reading progress.
+  const progress = $('#scroll-progress');
+  const updateProgress = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    progress.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+  };
+  addEventListener('scroll', updateProgress, { passive:true });
+  addEventListener('resize', updateProgress);
+  updateProgress();
+
+  // Project filters.
+  const cards = $$('.project');
+  const filterButtons = $$('.filter-btn');
+  const count = $('#project-count');
+  filterButtons.forEach(button => button.addEventListener('click', () => {
+    const filter = button.dataset.filter;
+    filterButtons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    let visible = 0;
+    cards.forEach(card => {
+      const show = filter === 'all' || card.dataset.category === filter;
+      card.hidden = !show;
+      if (show) visible++;
+    });
+    count.textContent = `${String(visible).padStart(2,'0')} / 04 PROJECTS`;
+  }));
+
+  // Expandable engineering notes.
+  $$('.project-inspect').forEach(button => button.addEventListener('click', () => {
+    const panel = button.nextElementSibling;
+    const expanded = button.getAttribute('aria-expanded') === 'true';
+    button.setAttribute('aria-expanded', String(!expanded));
+    panel.hidden = expanded;
+    button.firstChild.textContent = expanded ? 'INSPECT SYSTEM ' : 'CLOSE SYSTEM ';
+  }));
+
+  // Skill inspector: interactive labels, not inert text.
+  const skillCopy = {
+    'Python':'Primary implementation language across backend services, ML tooling and automation.',
+    'Java':'Additional programming language in the core engineering toolkit.',
+    'SQL':'Relational querying and data access across application backends.',
+    'C':'Low-level programming foundation.',
+    'NumPy':'Numerical foundation for BareMetalML and custom model components.',
+    'Pandas':'Data preparation and tabular analysis.',
+    'scikit-learn':'Reference point for estimator and transformer API design.',
+    'TensorFlow':'Deep learning framework in the ML toolkit.',
+    'PyTorch':'Deep learning framework in the ML toolkit.',
+    'XGBoost':'Used in the ErgoCare AI risk-prediction pipeline.',
+    'RAG':'Retrieval-augmented generation for contextual, explainable responses.',
+    'FastAPI':'API layer for the campus navigation platform and backend services.',
+    'REST APIs':'Service interfaces for navigation, QR detection and event management.',
+    'Redis':'Queue backend for AsyncForge.',
+    'PostgreSQL':'Persistent task and application data storage.',
+    'DuckDB':'Data storage/query component in the campus navigation platform.',
+    'React':'Frontend framework used for the campus navigation platform.',
+    'JavaScript':'Browser-side application logic.',
+    'HTML / CSS':'Semantic structure and responsive interface styling.',
+    'Mapbox':'Map rendering and geographic interaction in campus navigation.',
+    'Git':'Version control for collaborative software development.',
+    'GitHub':'Repository hosting and collaboration workflow.',
+    'Linux':'Development and systems tooling.',
+    'Docker':'Containerization tooling.',
+    'Data structures':'Core foundations for efficient software.',
+    'Algorithms':'Problem-solving foundations, including A* pathfinding.',
+    'Operating systems':'Core computer science foundation.',
+    'DBMS':'Data modelling and database fundamentals.',
+    'Computer networks':'Core systems and connectivity foundation.',
+    'Distributed systems':'Concepts applied in queueing and worker-based execution.'
+  };
+  const inspector = $('#skill-inspector');
+  $$('.skill-items span').forEach(skill => {
+    skill.setAttribute('tabindex','0');
+    skill.setAttribute('role','button');
+    skill.setAttribute('aria-pressed','false');
+    const activate = () => {
+      $$('.skill-items span').forEach(s => {s.classList.remove('is-selected');s.setAttribute('aria-pressed','false')});
+      skill.classList.add('is-selected');
+      skill.setAttribute('aria-pressed','true');
+      const name = skill.textContent.trim();
+      inspector.innerHTML = `<b>${name.toUpperCase()}</b>${skillCopy[name] || 'Part of the technical toolkit.'}`;
+    };
+    skill.addEventListener('click',activate);
+    skill.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate()}});
+  });
+
+  // Command palette.
+  const overlay = $('#command-overlay'), input = $('#command-input'), openButton = $('#open-command');
+  const openPalette = () => {overlay.classList.add('open');input.value='';filterCommands();setTimeout(()=>input.focus(),0)};
+  const closePalette = () => {overlay.classList.remove('open');openButton.focus()};
+  const commands = $$('.command-item');
+  function filterCommands(){
+    const q=input.value.toLowerCase();
+    commands.forEach(item => item.hidden = !item.textContent.toLowerCase().includes(q));
+  }
+  openButton.addEventListener('click',openPalette);
+  input.addEventListener('input',filterCommands);
+  commands.forEach(item=>item.addEventListener('click',()=>{
+    const target=$(item.dataset.target);
+    closePalette();target?.scrollIntoView({behavior:'smooth',block:'start'});
+  }));
+  overlay.addEventListener('click',e=>{if(e.target===overlay)closePalette()});
+  addEventListener('keydown',e=>{
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();overlay.classList.contains('open')?closePalette():openPalette()}
+    if(e.key==='Escape'&&overlay.classList.contains('open'))closePalette();
+    if(e.key==='/'&&!overlay.classList.contains('open')&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();openPalette()}
+    if(e.key==='Enter'&&overlay.classList.contains('open')){const first=commands.find(c=>!c.hidden);first?.click()}
+  });
+  $('#back-top').addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+
+  // Active section in navigation.
+  const navLinks = $$('.navlinks a');
+  const sections = navLinks.map(a=>$(a.getAttribute('href'))).filter(Boolean);
+  if('IntersectionObserver' in window){
+    const observer = new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          navLinks.forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')===`#${entry.target.id}`));
+          navLinks.forEach(a=>{if(a.getAttribute('href')!==`#${entry.target.id}`)a.removeAttribute('aria-current')});
+        }
+      });
+    },{rootMargin:'-35% 0px -55% 0px'});
+    sections.forEach(section=>observer.observe(section));
+  }
+})();
+</script>
+<script>
+(() => {
+  const $ = (s, root=document) => root.querySelector(s);
+  const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+
+  // Each project card is a small playable systems lab.
+  $$('.project-lab-toggle').forEach(button => button.addEventListener('click', () => {
+    const panel = document.getElementById(button.getAttribute('aria-controls'));
+    const open = button.getAttribute('aria-expanded') !== 'true';
+    button.setAttribute('aria-expanded', String(open));
+    panel.hidden = !open;
+    button.firstChild.textContent = open ? 'CLOSE LAB ' : button.dataset.label;
+    if (!button.dataset.label) button.dataset.label = button.firstChild.textContent.replace('CLOSE LAB ', 'PLAY ').trim();
+    if (open) panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }));
+
+  // Campus navigation: compare candidate path costs and expose the A* winner.
+  const campus = $('#campus-output');
+  const routeData = {A:{distance:520,time:7.4,cost:520,desc:'Longer perimeter path; avoids the central junction.'},
+    B:{distance:410,time:5.8,cost:410,desc:'Lowest estimated path cost. A* selects this route for the sample graph.'},
+    C:{distance:460,time:6.6,cost:460,desc:'Reasonable alternative, but the estimated cost is higher than Route B.'}};
+  $$('[data-route]').forEach(btn => btn.addEventListener('click', () => {
+    $$('[data-route]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+    const r=routeData[btn.dataset.route],win=btn.dataset.route==='B';
+    campus.innerHTML=`<strong>${win?'OPTIMAL PATH FOUND':'PATH EVALUATED'}</strong><br>${r.desc}<div class="lab-metrics"><div class="lab-metric"><b>${r.distance} m</b><span>Distance</span></div><div class="lab-metric"><b>${r.time} min</b><span>Walk estimate</span></div><div class="lab-metric"><b>${win?'A*':'—'}</b><span>${win?'Selected':'Not selected'}</span></div></div>`;
+    $$('.lab-node', $('#lab-campus')).forEach((n,i)=>n.classList.toggle('active',i<= (win?3:2)));
+  }));
+
+  // AsyncForge: deterministic job-dispatch toy model with visible task completion.
+  let workerCount=2;
+  const taskTrack=$('#async-tasks'),asyncOutput=$('#async-output');
+  function resetTasks(){taskTrack.innerHTML=Array.from({length:12},()=>'<span class="lab-task"></span>').join('');asyncOutput.textContent='Queue reset. Select a worker count and dispatch 12 jobs.';}
+  $$('[data-workers]').forEach(btn=>btn.addEventListener('click',()=>{
+    workerCount=Number(btn.dataset.workers);
+    $$('[data-workers]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+    asyncOutput.textContent=`Worker pool configured: ${workerCount}. Dispatch when ready.`;
+  }));
+  $('#async-run').addEventListener('click',()=>{
+    const tasks=$$('.lab-task',taskTrack);
+    const failed=workerCount===1?2:workerCount===2?1:0;
+    tasks.forEach((task,i)=>task.className='lab-task '+(i>=12-failed?'retry':'done'));
+    const batches=Math.ceil(12/workerCount);
+    const throughput=Math.round(12/(batches*1.25)*10)/10;
+    asyncOutput.innerHTML=`<strong>QUEUE DRAINED · ${12-failed}/12 COMPLETED FIRST PASS</strong><div class="lab-metrics"><div class="lab-metric"><b>${workerCount}</b><span>Workers</span></div><div class="lab-metric"><b>${batches}</b><span>Dispatch waves</span></div><div class="lab-metric"><b>${failed}</b><span>Retries queued</span></div></div><br>${workerCount===4?'Highest parallelism in this toy model.':workerCount===2?'Balanced pool: fewer waves with one simulated retry.':'Single worker bottleneck: jobs wait behind one execution slot.'}`;
+  });
+  $('#async-reset').addEventListener('click',resetTasks);
+  resetTasks();
+
+  // BareMetalML: an intentionally transparent synthetic pipeline scoring game.
+  const mlState={scale:true,encode:false,poly:false};
+  $$('[data-ml]').forEach(btn=>btn.addEventListener('click',()=>{
+    const key=btn.dataset.ml;mlState[key]=!mlState[key];
+    btn.setAttribute('aria-pressed',String(mlState[key]));
+    btn.textContent=(mlState[key]?'+ ':'− ')+({scale:'SCALING',encode:'ENCODING',poly:'POLYNOMIAL'}[key]);
+    $('#ml-output').textContent='Pipeline changed. Fit again to evaluate this configuration.';
+  }));
+  function resetML(){
+    mlState.scale=true;mlState.encode=false;mlState.poly=false;
+    $$('[data-ml]').forEach(btn=>{const k=btn.dataset.ml;btn.setAttribute('aria-pressed',String(mlState[k]));btn.textContent=(mlState[k]?'+ ':'− ')+({scale:'SCALING',encode:'ENCODING',poly:'POLYNOMIAL'}[k]);});
+    ['ml-fit','ml-score'].forEach(id=>$('#'+id).classList.remove('active'));
+    $('#ml-output').textContent='Pipeline is untrained. Enable transformations and fit to inspect the demo evaluation.';
+  }
+  $('#ml-run').addEventListener('click',()=>{
+    const score=68+(mlState.scale?9:0)+(mlState.encode?7:0)+(mlState.poly?5:0)-(mlState.poly&&!mlState.scale?8:0);
+    ['ml-fit','ml-score'].forEach(id=>$('#'+id).classList.add('active'));
+    $('#ml-output').innerHTML=`<strong>FIT COMPLETE · SYNTHETIC VALIDATION</strong><div class="lab-metrics"><div class="lab-metric"><b>${score}%</b><span>Demo score</span></div><div class="lab-metric"><b>${Object.values(mlState).filter(Boolean).length}</b><span>Transforms</span></div><div class="lab-metric"><b>${mlState.poly&&!mlState.scale?'HIGH':'NORMAL'}</b><span>Feature risk</span></div></div><br>${mlState.poly&&!mlState.scale?'Polynomial features without scaling can destabilize some models.':'Try toggling transformations and compare the illustrative score.'}`;
+  });
+  $('#ml-reset').addEventListener('click',resetML);
+
+  // ErgoCare: update the transparent weighted feature index as sliders move.
+  const inputs=[['ergo-posture','ergo-posture-value'],['ergo-load','ergo-load-value'],['ergo-repeat','ergo-repeat-value']];
+  function updateErgo(){
+    const vals=inputs.map(([id])=>Number($('#'+id).value));
+    inputs.forEach(([id,out],i)=>$('#'+out).textContent=vals[i]);
+    const score=Math.round(vals[0]*.45+vals[1]*.25+vals[2]*.30);
+    $('#ergo-meter').style.width=score+'%';
+    const level=score<35?'LOW':score<65?'MODERATE':'ELEVATED';
+    $('#ergo-output').innerHTML=`<strong>${level} SAMPLE INDEX · ${score}/100</strong><br>${score<35?'The sample inputs produce a relatively low combined index.':score<65?'The combined sample is moderate; inspect which input contributes most.':'The combined sample is elevated. Reduce one input at a time to see its effect.'}<div class="lab-metrics"><div class="lab-metric"><b>${Math.round(vals[0]*.45)}</b><span>Posture</span></div><div class="lab-metric"><b>${Math.round(vals[1]*.25)}</b><span>Load</span></div><div class="lab-metric"><b>${Math.round(vals[2]*.30)}</b><span>Repetition</span></div></div>`;
+  }
+  inputs.forEach(([id])=>$('#'+id).addEventListener('input',updateErgo));
+  updateErgo();
+})();
+</script>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js';
+
+(() => {
+  const canvas = document.getElementById('cosmic-webgl');
+  if (!canvas) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const scene = new THREE.Scene();
+  scene.background = null;
+
+  const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 160);
+  camera.position.set(0, 3.15, 16.4);
+  camera.lookAt(0, 0, 0);
+
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({
+      canvas, alpha: true, antialias: true, powerPreference: 'high-performance'
+    });
+  } catch (error) {
+    console.warn('WebGL unavailable; cosmic background disabled.', error);
+    canvas.style.display = 'none';
+    return;
+  }
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.65));
+  renderer.setSize(innerWidth, innerHeight, false);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.12;
+
+  const root = new THREE.Group();
+  scene.add(root);
+
+  const blackHole = new THREE.Group();
+  root.add(blackHole);
+
+  // Event horizon: deliberately absolute black, with a thin photon ring.
+  const horizon = new THREE.Mesh(
+    new THREE.SphereGeometry(1.12, 96, 64),
+    new THREE.MeshBasicMaterial({ color: 0x010203 })
+  );
+  horizon.scale.set(1, 0.94, 1);
+  blackHole.add(horizon);
+
+  const photonRing = new THREE.Mesh(
+    new THREE.TorusGeometry(1.19, 0.022, 16, 320),
+    new THREE.MeshBasicMaterial({ color: 0xffe8c9, transparent: true, opacity: 0.88 })
+  );
+  photonRing.rotation.x = Math.PI / 2;
+  photonRing.scale.set(1, 0.37, 1);
+  blackHole.add(photonRing);
+
+  // The lensed far side of the disk: upper and lower arcs, not a flat halo.
+  const lensMaterial = new THREE.MeshBasicMaterial({
+    color: 0xffd5a0, transparent: true, opacity: 0.46, blending: THREE.AdditiveBlending
+  });
+  // The upper partial torus was producing an unwanted straight-looking streak
+  // across the event-horizon silhouette, so the shadow is kept clean here.
+
+  const lowerLens = new THREE.Mesh(
+    new THREE.TorusGeometry(1.47, 0.025, 12, 220, Math.PI),
+    new THREE.MeshBasicMaterial({ color: 0xffb56e, transparent: true, opacity: 0.19, blending: THREE.AdditiveBlending })
+  );
+  lowerLens.rotation.set(Math.PI / 2, 0, Math.PI);
+  lowerLens.scale.set(1.06, 0.46, 1);
+  lowerLens.position.y = -0.31;
+  blackHole.add(lowerLens);
+
+  // A custom particle shader gives the accretion disk depth, heat and scroll-driven breakup.
+  const diskVertex = `
+    attribute float aAngle;
+    attribute float aRadius;
+    attribute float aHeat;
+    attribute float aSeed;
+    uniform float uTime;
+    uniform float uBreakup;
+    uniform float uPixelRatio;
+    varying float vHeat;
+    varying float vAlpha;
+    varying float vRadius;
+    varying float vAngle;
+    varying float vSeed;
+    void main() {
+      float angle = aAngle + uTime * (0.12 + 0.42 / (aRadius + 0.28));
+      float radius = aRadius;
+      float scatter = uBreakup * (0.12 + aSeed * 2.6) * smoothstep(1.0, 3.2, aRadius);
+      radius += scatter;
+      angle += uBreakup * (aSeed - 0.5) * 1.7;
+      vec3 p = vec3(cos(angle) * radius, (aSeed - 0.5) * (0.025 + uBreakup * 0.28), sin(angle) * radius * 0.46);
+      p.y += sin(angle * 5.0 + uTime * 1.7 + aSeed * 9.0) * 0.025;
+      vec4 mv = modelViewMatrix * vec4(p, 1.0);
+      gl_Position = projectionMatrix * mv;
+      float perspective = 17.0 / max(4.0, -mv.z);
+      gl_PointSize = (0.78 + aHeat * 1.35) * uPixelRatio * perspective;
+      vHeat = aHeat;
+      vRadius = aRadius;
+      vAngle = angle;
+      vSeed = aSeed;
+      vAlpha = (1.0 - smoothstep(4.1, 5.4, aRadius)) * (1.0 - uBreakup * 0.48);
+    }
+  `;
+  const diskFragment = `
+    varying float vHeat;
+    varying float vAlpha;
+    varying float vRadius;
+    varying float vAngle;
+    varying float vSeed;
+    void main() {
+      vec2 uv = gl_PointCoord - 0.5;
+      float d = length(uv);
+      float core = smoothstep(0.5, 0.015, d);
+      float glow = exp(-d * 10.0);
+      float innerHeat = 1.0 - smoothstep(1.25, 2.55, vRadius);
+      float radialCool = smoothstep(2.0, 5.0, vRadius);
+      float turbulence = 0.78 + 0.22 * sin(vAngle * 13.0 + vSeed * 31.0);
+      float doppler = 0.58 + 0.42 * smoothstep(-0.75, 0.85, sin(vAngle + 0.35));
+      vec3 deepRed = vec3(0.58, 0.095, 0.025);
+      vec3 ember = vec3(1.0, 0.29, 0.055);
+      vec3 gold = vec3(1.0, 0.62, 0.25);
+      vec3 whiteHot = vec3(1.0, 0.91, 0.75);
+      vec3 color = mix(deepRed, ember, 1.0 - radialCool);
+      color = mix(color, gold, innerHeat * 0.72);
+      color = mix(color, whiteHot, pow(vHeat, 3.0) * 0.72 + innerHeat * 0.17);
+      color *= doppler * turbulence;
+      float alpha = (core * 0.66 + glow * 0.24) * vAlpha * (0.76 + innerHeat * 0.24);
+      if (alpha < 0.018) discard;
+      gl_FragColor = vec4(color, alpha);
+    }
+  `;
+
+  function makeDisk(count, inner, outer, opacity = 1) {
+    const geometry = new THREE.BufferGeometry();
+    const positions = new Float32Array(count * 3);
+    const angles = new Float32Array(count);
+    const radii = new Float32Array(count);
+    const heats = new Float32Array(count);
+    const seeds = new Float32Array(count);
+    for (let i = 0; i < count; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const radius = inner + Math.pow(Math.random(), 0.88) * (outer - inner);
+      positions[i * 3] = Math.cos(angle) * radius;
+      positions[i * 3 + 1] = (Math.random() - 0.5) * 0.028;
+      positions[i * 3 + 2] = Math.sin(angle) * radius * 0.46;
+      angles[i] = angle;
+      radii[i] = radius;
+      heats[i] = Math.random();
+      seeds[i] = Math.random();
+    }
+    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    geometry.setAttribute('aAngle', new THREE.BufferAttribute(angles, 1));
+    geometry.setAttribute('aRadius', new THREE.BufferAttribute(radii, 1));
+    geometry.setAttribute('aHeat', new THREE.BufferAttribute(heats, 1));
+    geometry.setAttribute('aSeed', new THREE.BufferAttribute(seeds, 1));
+    const material = new THREE.ShaderMaterial({
+      vertexShader: diskVertex,
+      fragmentShader: diskFragment,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      uniforms: {
+        uTime: { value: 0 },
+        uBreakup: { value: 0 },
+        uPixelRatio: { value: renderer.getPixelRatio() },
+      }
+    });
+    material.userData.opacity = opacity;
+    const points = new THREE.Points(geometry, material);
+    blackHole.add(points);
+    return points;
+  }
+
+  // Continuous plasma body: a finely tessellated annulus beneath the particles.
+  // Procedural bands and turbulence prevent the disk from reading as a flat particle halo.
+  const plasmaVertex = `
+    varying vec2 vDisk;
+    void main() {
+      vDisk = position.xy;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+  `;
+  const plasmaFragment = `
+    uniform float uTime;
+    varying vec2 vDisk;
+    float hash(vec2 p) {
+      return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+    }
+    float noise(vec2 p) {
+      vec2 i = floor(p), f = fract(p);
+      f = f*f*(3.0-2.0*f);
+      return mix(mix(hash(i), hash(i+vec2(1.0,0.0)), f.x),
+                 mix(hash(i+vec2(0.0,1.0)), hash(i+vec2(1.0,1.0)), f.x), f.y);
+    }
+    void main() {
+      float r = length(vDisk);
+      float a = atan(vDisk.y, vDisk.x);
+      float n1 = noise(vec2(a*18.0 - uTime*0.28, r*7.0));
+      float n2 = noise(vec2(a*42.0 + uTime*0.19, r*15.0));
+      float turbulence = n1*0.62 + n2*0.38;
+      float innerEdge = smoothstep(1.20, 1.43, r);
+      float outerEdge = 1.0 - smoothstep(4.55, 5.18, r);
+      float radial = innerEdge * outerEdge;
+      float innerGlow = exp(-pow((r-1.58)*1.65, 2.0));
+      float banding = 0.62 + 0.38*sin(r*18.0 + turbulence*5.0 - uTime*0.7);
+      float doppler = 0.48 + 0.52*smoothstep(-0.82, 0.78, sin(a+0.28));
+      vec3 rust = vec3(0.42,0.055,0.012);
+      vec3 orange = vec3(1.0,0.25,0.035);
+      vec3 amber = vec3(1.0,0.58,0.20);
+      vec3 cream = vec3(1.0,0.88,0.67);
+      vec3 col = mix(rust, orange, smoothstep(0.0,0.65,turbulence));
+      col = mix(col, amber, innerGlow*0.82);
+      col = mix(col, cream, innerGlow*pow(turbulence,2.0)*0.43);
+      float alpha = radial * (0.10 + 0.24*turbulence + 0.24*innerGlow) * banding * doppler;
+      gl_FragColor = vec4(col, alpha);
+    }
+  `;
+  const plasmaGeometry = new THREE.RingGeometry(1.22, 5.12, 640, 12);
+  const plasmaMaterial = new THREE.ShaderMaterial({
+    vertexShader: plasmaVertex,
+    fragmentShader: plasmaFragment,
+    uniforms: { uTime: { value: 0 } },
+    transparent: true,
+    side: THREE.DoubleSide,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending
+  });
+  const plasma = new THREE.Mesh(plasmaGeometry, plasmaMaterial);
+  plasma.rotation.x = -Math.PI / 2;
+  plasma.scale.set(1, 0.46, 1);
+  plasma.position.y = -0.012;
+  blackHole.add(plasma);
+
+  const diskInner = makeDisk(76000, 1.3, 2.45, 1);
+  const diskMid = makeDisk(56000, 2.25, 3.65, 0.8);
+  const diskOuter = makeDisk(34000, 3.45, 5.15, 0.55);
+  const disks = [diskInner, diskMid, diskOuter];
+
+  const innerRim = new THREE.Mesh(
+    new THREE.TorusGeometry(1.34, 0.035, 10, 320),
+    new THREE.MeshBasicMaterial({ color: 0xffe2bd, transparent: true, opacity: 0.64, blending: THREE.AdditiveBlending })
+  );
+  innerRim.rotation.x = Math.PI / 2;
+  innerRim.scale.set(1, 0.46, 1);
+  blackHole.add(innerRim);
+
+  const outerRim = new THREE.Mesh(
+    new THREE.TorusGeometry(4.62, 0.018, 8, 320),
+    new THREE.MeshBasicMaterial({ color: 0xff8b3d, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending })
+  );
+  outerRim.rotation.x = Math.PI / 2;
+  outerRim.scale.set(1, 0.46, 1);
+  blackHole.add(outerRim);
+
+  // Fine plasma ribbons add a continuous accretion flow between the particle bands.
+  const ribbonMaterial = new THREE.MeshBasicMaterial({
+    color: 0xffa85d, transparent: true, opacity: 0.17, blending: THREE.AdditiveBlending,
+    side: THREE.DoubleSide, depthWrite: false
+  });
+  [1.8, 2.35, 3.05, 3.8].forEach((r, i) => {
+    const ribbon = new THREE.Mesh(new THREE.TorusGeometry(r, i === 0 ? 0.07 : 0.025, 8, 240), ribbonMaterial.clone());
+    ribbon.rotation.x = Math.PI / 2;
+    ribbon.scale.set(1, 0.43, 1);
+    ribbon.material.opacity = [0.23, 0.12, 0.09, 0.045][i];
+    blackHole.add(ribbon);
+  });
+
+  // Background stars: a true 3D field, with subtle parallax.
+  const starGeometry = new THREE.BufferGeometry();
+  const starCount = 2300;
+  const starPositions = new Float32Array(starCount * 3);
+  const starSizes = new Float32Array(starCount);
+  for (let i = 0; i < starCount; i++) {
+    starPositions[i * 3] = (Math.random() - 0.5) * 46;
+    starPositions[i * 3 + 1] = (Math.random() - 0.5) * 28;
+    starPositions[i * 3 + 2] = -4 - Math.random() * 32;
+    starSizes[i] = Math.random();
+  }
+  starGeometry.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
+  const starMaterial = new THREE.PointsMaterial({
+    color: 0xc4d1c6, size: 0.021, transparent: true, opacity: 0.38,
+    depthWrite: false, sizeAttenuation: true
+  });
+  const stars = new THREE.Points(starGeometry, starMaterial);
+  scene.add(stars);
+
+  // Low-key atmospheric glow behind the disk, kept translucent so page content stays legible.
+  const glowCanvas = document.createElement('canvas');
+  glowCanvas.width = glowCanvas.height = 128;
+  const glowCtx = glowCanvas.getContext('2d');
+  const grad = glowCtx.createRadialGradient(64, 64, 2, 64, 64, 64);
+  grad.addColorStop(0, 'rgba(255,174,105,0.34)');
+  grad.addColorStop(0.22, 'rgba(197,113,68,0.14)');
+  grad.addColorStop(1, 'rgba(0,0,0,0)');
+  glowCtx.fillStyle = grad; glowCtx.fillRect(0, 0, 128, 128);
+  const glowTexture = new THREE.CanvasTexture(glowCanvas);
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: glowTexture, transparent: true, opacity: 0.52, depthWrite: false,
+    blending: THREE.AdditiveBlending
+  }));
+  glow.scale.set(10.5, 4.4, 1);
+  glow.position.set(0, 0.04, -0.25);
+  blackHole.add(glow);
+
+  let scrollTarget = 0, scrollCurrent = 0, clock = 0, lastTime = performance.now();
+  const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  function onScroll() { scrollTarget = Math.max(0, Math.min(1, scrollY / maxScroll())); }
+  function onResize() {
+    camera.aspect = innerWidth / innerHeight;
+    camera.position.z = innerWidth < 700 ? 20.2 : 16.4;
+    camera.position.y = innerWidth < 700 ? 4.0 : 3.15;
+    camera.updateProjectionMatrix();
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.65));
+    renderer.setSize(innerWidth, innerHeight, false);
+    disks.forEach(d => d.material.uniforms.uPixelRatio.value = renderer.getPixelRatio());
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onResize, { passive: true });
+  onScroll(); onResize();
+
+  function animate(now) {
+    const dt = Math.min(0.04, (now - lastTime) / 1000 || 0.016);
+    lastTime = now;
+    if (!reducedMotion) clock += dt;
+    scrollCurrent += (scrollTarget - scrollCurrent) * (reducedMotion ? 1 : 0.045);
+    const p = scrollCurrent;
+    const time = reducedMotion ? 0 : clock;
+
+    // The black hole travels through the page's visual field as the user scrolls.
+    // It never occupies a card: it is an ambient layer behind every section.
+    blackHole.position.x = THREE.MathUtils.lerp(3.1, -2.6, p);
+    blackHole.position.y = THREE.MathUtils.lerp(0.15, -0.85, p) + Math.sin(time * 0.18) * 0.08;
+    const scale = THREE.MathUtils.lerp(0.82, 0.68, p);
+    blackHole.scale.setScalar(scale);
+    blackHole.rotation.y = time * 0.045 + p * 0.65;
+    blackHole.rotation.z = -0.035 + Math.sin(time * 0.12) * 0.018;
+    const breakup = THREE.MathUtils.smoothstep(p, 0.06, 0.88);
+    plasmaMaterial.uniforms.uTime.value = time;
+    disks.forEach((d, i) => {
+      d.material.uniforms.uTime.value = time * (1 + i * 0.08);
+      d.material.uniforms.uBreakup.value = breakup;
+    });
+    stars.rotation.y = time * 0.002;
+    camera.position.x = Math.sin(p * Math.PI * 1.4) * 0.42;
+    camera.lookAt(0, 0, 0);
+
+    renderer.render(scene, camera);
+    if (!reducedMotion) requestAnimationFrame(animate);
+  }
+  if (reducedMotion) animate(performance.now());
+  else requestAnimationFrame(animate);
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && !reducedMotion) {
+      lastTime = performance.now();
+      requestAnimationFrame(animate);
+    }
+  });
+})();
+</script>
+</body></html>
